@@ -159,7 +159,7 @@ const NextLevelCountdown = ({targetDate, eventName = "ZENITH 2026-27"}) => {
         animate={{opacity: 1}}
         transition={{delay: 0.8}}
       >
-        26 DECEMBER 2026 • SGGSIE&T NANDED
+        26, 27, 28 DECEMBER 2026 • SGGSIE&T NANDED
       </motion.p>
     </div>
   );

@@ -7,33 +7,33 @@ import {
   sendApprovedRegistrationEmail,
 } from "../services/email.service.js";
 
-// Sport fees configuration - must match frontend
+// Sport fees configuration - must match brochure & frontend
 const SPORTS_FEES = {
   Cricket: {amount: 6500, note: "per team"},
   "Box Cricket": {amount: 3000, note: "per team"},
-  Football: {amount: 3000, note: "per team"},
+  Football: {amount: 2200, note: "per team (Men)"},
   Basketball: {men: 2500, women: 1500, note: "per team"},
+  "Basketball (3x3)": {amount: 500, note: "per team"},
   Volleyball: {men: 2200, women: 1500, note: "per team"},
-  Badminton: {boys: 1000, girls: 800, mixed: 600, note: "per team"},
+  Badminton: {men: 1000, women: 800, boys: 1000, girls: 800, note: "per team"},
   "Table Tennis": {amount: 400, note: "per player"},
   Chess: {
-    team: 500,
-    individual: 200,
-    note: "Team: ₹500 per team | Solo: ₹200 per player (mixed)",
+    amount: 200,
+    note: "₹200 per player",
   },
   Carrom: {amount: 300, note: "per player"},
   Athletics: {
     individual: 200,
     team: 700,
-    note: "Individual: ₹200 (100m, Long Jump) | Team: ₹700 (Relay, Mixed Relay)",
+    note: "Individual: ₹200 (100m, 400m, Shot Put, Discus, Long Jump) | Team: ₹700 (4x100m Relay, Mixed Relay)",
   },
   Swimming: {amount: 300, note: "per athlete"},
   Kabaddi: {men: 2200, women: 1500, note: "per team"},
-  "Kho-Kho": {men: 1500, women: 1200, note: "per team"},
+  "Kho-Kho": {amount: 1500, note: "per team"},
   Hockey: {amount: 2500, note: "per team"},
   "Lawn Tennis": {amount: 500, note: "per player"},
   Squash: {amount: 400, note: "per player"},
-  Handball: {boys: 1500, girls: 1500, note: "per team"},
+  Handball: {amount: 200, note: "per team"},
   "Rink Football": {men: 2200, women: 1500, note: "per team"},
   "Tug of War": {amount: 1000, note: "per team"},
   "Power Lifting": {amount: 300, note: "per player"},

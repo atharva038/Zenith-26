@@ -1,14 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { toast } from "react-toastify";
 
 const MarathonRegistration = () => {
   const navigate = useNavigate();
-  const [copiedLink, setCopiedLink] = useState(false);
 
-  const GOOGLE_FORM_URL = "https://forms.gle/DeT25fzZWWyKHZ317";
-  const MARATHON_DATE = "01 Nov 2026";
   const ROUTE_FULL = "SP Office → Shivajinagar → ITI Corner → Workshop Corner → Bhagyanagar → Anandnagar → Nagarjuna Hotel";
 
   const routeCheckpoints = [
@@ -40,15 +36,6 @@ const MarathonRegistration = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
-
-  const copyToClipboard = (text) => {
-    if (navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText(text);
-      setCopiedLink(true);
-      toast.success("Google Form link copied to clipboard!");
-      setTimeout(() => setCopiedLink(false), 2500);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-black text-white relative overflow-hidden selection:bg-orange-500 selection:text-white">
@@ -117,9 +104,9 @@ const MarathonRegistration = () => {
         >
           {/* Header */}
           <div className="text-center space-y-4">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-semibold mb-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span>REGISTRATIONS NOW LIVE</span>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 text-xs sm:text-sm font-semibold mb-2">
+              <span className="w-2 h-2 rounded-full bg-red-400" />
+              <span>REGISTRATIONS CLOSED</span>
             </div>
 
             <motion.h1
@@ -162,53 +149,32 @@ const MarathonRegistration = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="bg-gradient-to-b from-zinc-900/90 via-black/95 to-zinc-950/95 backdrop-blur-2xl rounded-3xl p-6 sm:p-10 border border-orange-500/30 shadow-2xl shadow-orange-500/10 space-y-8"
           >
-            {/* Primary Google Form Registration Banner */}
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-orange-950/40 via-amber-950/30 to-orange-950/40 border-2 border-orange-500/40 p-6 sm:p-8 text-center space-y-5">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-400 text-black shadow-lg shadow-orange-500/30 mb-1">
-                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
+            {/* Marathon Registration Closed Banner */}
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-red-950/40 via-zinc-900/60 to-red-950/40 border-2 border-red-500/40 p-6 sm:p-8 text-center space-y-5">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-red-500/20 border border-red-500/40 text-red-300 text-3xl mb-1">
+                🔒
               </div>
 
               <div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
-                  Official Registration via Google Form
+                  Marathon Registration Closed
                 </h2>
                 <p className="text-gray-300 text-sm sm:text-base max-w-xl mx-auto">
-                  Click the button below to register online for the Zenith 2026-27 Marathon. Submit your runner details and payment confirmation through the Google Form.
+                  Registrations for the Zenith 2026-27 Marathon (01 Nov 2026) are now closed. Explore and register for all 14 Zenith sports events happening on 26, 27, 28 December 2026!
                 </p>
               </div>
 
-              {/* Big CTA Button */}
               <div className="pt-2">
-                <a
-                  href={GOOGLE_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-base sm:text-lg font-bold text-black rounded-xl transition-all duration-300 shadow-xl shadow-orange-500/40 hover:shadow-orange-500/70 hover:scale-[1.03] active:scale-[0.98] group"
+                <Link
+                  to="/sports"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-base sm:text-lg font-bold text-black rounded-xl transition-all duration-300 shadow-xl shadow-orange-500/40 hover:shadow-orange-500/70 hover:scale-[1.03]"
                   style={{
                     background: "linear-gradient(90deg, #ffb36a 0%, #ff8b1f 50%, #ea580c 100%)",
                   }}
                 >
-                  <span>Register Now (Google Form)</span>
-                  <span className="text-xl transform group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform">↗</span>
-                </a>
-              </div>
-
-              {/* URL Display Box */}
-              <div className="pt-3 max-w-lg mx-auto">
-                <div className="flex items-center justify-between gap-2 bg-black/60 border border-orange-500/25 rounded-xl px-4 py-2.5">
-                  <span className="text-xs sm:text-sm text-orange-300/90 font-mono truncate select-all">
-                    {GOOGLE_FORM_URL}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => copyToClipboard(GOOGLE_FORM_URL)}
-                    className="shrink-0 px-3 py-1 bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/30 rounded-lg text-xs font-semibold transition-colors"
-                  >
-                    {copiedLink ? "✓ Copied" : "Copy"}
-                  </button>
-                </div>
+                  <span>Explore Zenith Sports (Dec 26-28)</span>
+                  <span>→</span>
+                </Link>
               </div>
             </div>
 
@@ -352,17 +318,15 @@ const MarathonRegistration = () => {
 
             {/* Action Navigation Buttons */}
             <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-white/10">
-              <a
-                href={GOOGLE_FORM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 py-3.5 px-4 text-center font-bold text-white rounded-xl transition-all text-sm sm:text-base shadow-lg shadow-orange-500/20 hover:shadow-orange-500/40"
+              <Link
+                to="/sports"
+                className="flex-1 py-3.5 px-4 text-center font-bold text-black rounded-xl transition-all text-sm sm:text-base shadow-lg shadow-orange-500/20 hover:shadow-orange-500/40"
                 style={{
-                  background: "linear-gradient(90deg, #ff8b1f, #ea580c)",
+                  background: "linear-gradient(90deg, #ffb36a, #ff8b1f)",
                 }}
               >
-                Register via Google Form ↗
-              </a>
+                Explore All Sports →
+              </Link>
               <button
                 type="button"
                 onClick={() => navigate("/marathon-event")}

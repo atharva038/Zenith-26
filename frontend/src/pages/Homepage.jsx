@@ -20,11 +20,11 @@ import WormholePortal from "../components/WormholePortal";
 import NextLevelCountdown from "../components/NextLevelCountdown";
 // import MarathonPreview from "../components/MarathonPreview"; // COMMENTED OUT
 import MarathonPreview from "../components/MarathonPreview";
-import WomenTournamentPreview from "../components/WomenTournamentPreview";
 import MentorsSection from "../components/MentorsSection";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import PageLikePoll from "../components/PageLikePoll";
+import { SPORTS_GOOGLE_FORM_URL } from "../config/registration";
 import logo from "../assets/logo.png";
 
 // Register GSAP ScrollTrigger
@@ -260,7 +260,11 @@ export default function Homepage() {
           {/* Registration Buttons - Compact Skewed Cards */}
           <div className="mt-6 sm:mt-8 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 w-full max-w-5xl mx-auto px-3 sm:px-4">
             {/* Cricket - Featured with Badge */}
-            <Link to="/register-sports?sport=Cricket">
+            <a
+              href={SPORTS_GOOGLE_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <motion.div
                 className="relative group h-full"
                 initial={{opacity: 0, x: -20}}
@@ -310,7 +314,7 @@ export default function Homepage() {
                   </div>
                 </motion.button>
               </motion.div>
-            </Link>
+            </a>
 
             {/* Browse All Sports */}
             <Link to="/sports">
@@ -348,7 +352,11 @@ export default function Homepage() {
             </Link>
 
             {/* Register for Sports */}
-            <Link to="/register">
+            <a
+              href={SPORTS_GOOGLE_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <motion.div
                 className="relative group h-full"
                 initial={{opacity: 0, x: -20}}
@@ -380,42 +388,42 @@ export default function Homepage() {
                   </div>
                 </motion.button>
               </motion.div>
-            </Link>
+            </a>
 
-            {/* Marathon */}
-            <Link to="/marathon">
+            {/* Marathon - Closed */}
+            <div className="relative group h-full cursor-not-allowed">
               <motion.div
                 className="relative group h-full"
                 initial={{opacity: 0, x: -20}}
                 animate={{opacity: 1, x: 0}}
                 transition={{duration: 0.5, delay: 0.7}}
               >
-                <motion.button
-                  className="w-full h-full px-3 py-3 sm:px-4 sm:py-4 rounded-lg sm:rounded-xl font-bold text-white backdrop-blur-md transition-all duration-300 text-left relative overflow-hidden"
+                <div
+                  className="w-full h-full px-3 py-3 sm:px-4 sm:py-4 rounded-lg sm:rounded-xl font-bold text-white/70 backdrop-blur-md transition-all duration-300 text-left relative overflow-hidden"
                   style={{
-                    background: "linear-gradient(155deg, rgba(255, 215, 0, 0.15), rgba(255, 165, 0, 0.15))",
-                    border: "1px solid rgba(255, 215, 0, 0.3)",
+                    background: "linear-gradient(155deg, rgba(107, 114, 128, 0.15), rgba(55, 65, 81, 0.15))",
+                    border: "1px solid rgba(156, 163, 175, 0.3)",
                     transform: "perspective(1000px) rotateY(-2deg)",
                   }}
-                  whileHover={{
-                    scale: 1.05,
-                    rotateY: 0,
-                    background: "linear-gradient(155deg, rgba(255, 215, 0, 0.25), rgba(255, 165, 0, 0.25))",
-                    border: "1px solid rgba(255, 215, 0, 0.5)",
-                  }}
-                  whileTap={{scale: 0.95}}
                 >
-                  {/* Corner accent */}
-                  <div className="absolute top-0 right-0 w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-yellow-500/20 to-transparent rounded-bl-full" />
+                  <div
+                    className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-black text-red-300"
+                    style={{
+                      background: "rgba(239, 68, 68, 0.25)",
+                      border: "1px solid rgba(239, 68, 68, 0.45)",
+                    }}
+                  >
+                    CLOSED
+                  </div>
                   
                   <div className="relative z-10">
                     <div className="text-2xl sm:text-3xl mb-1 sm:mb-2">🏃</div>
                     <div className="font-black text-base sm:text-lg leading-tight">Marathon</div>
-                    <div className="text-xs sm:text-sm font-medium text-yellow-200 mt-0.5">Run Wild</div>
+                    <div className="text-xs sm:text-sm font-medium text-gray-400 mt-0.5">Registration Closed</div>
                   </div>
-                </motion.button>
+                </div>
               </motion.div>
-            </Link>
+            </div>
 
             {/* <Link to="/women-tournament">
               <motion.button
@@ -458,9 +466,6 @@ export default function Homepage() {
 
       {/* Marathon Preview Section */}
       <MarathonPreview />
-
-      {/* Women's Tournament Preview Section - NEW */}
-      <WomenTournamentPreview />
 
       <section
         id="about"

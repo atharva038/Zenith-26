@@ -149,8 +149,8 @@ const MarathonPreview = () => {
                   <p className="text-orange-300 font-bold text-lg">
                     📅 01 NOV 2026
                   </p>
-                  <p className="text-white/80 text-sm">
-                    Registrations Open • 5 KM Run
+                  <p className="text-red-300 text-sm font-semibold">
+                    Registrations Closed • 5 KM Run
                   </p>
                 </div>
               </div>
@@ -202,9 +202,9 @@ const MarathonPreview = () => {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="inline-flex items-center gap-1.5 text-emerald-400 text-sm font-bold">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    Registration Open
+                  <p className="inline-flex items-center gap-1.5 text-red-400 text-sm font-bold">
+                    <span className="w-2 h-2 rounded-full bg-red-400" />
+                    Registration Closed
                   </p>
                   <p className="text-orange-300 font-semibold text-xs mt-0.5">
                     📅 01 Nov 2026
@@ -221,21 +221,13 @@ const MarathonPreview = () => {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/marathon" className="flex-1">
-                <motion.button
-                  className="w-full py-4 px-6 rounded-xl font-bold text-lg text-black transition-all shadow-lg shadow-orange-500/30"
-                  style={{
-                    background: "linear-gradient(90deg, #ffb36a, #ff8b1f, #ea580c)",
-                  }}
-                  whileHover={{
-                    scale: 1.03,
-                    boxShadow: "0 12px 30px rgba(255,140,50,0.5)",
-                  }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  Register Now →
-                </motion.button>
-              </Link>
+              <button
+                type="button"
+                disabled
+                className="flex-1 w-full py-4 px-6 rounded-xl font-bold text-lg text-gray-300 bg-gray-700/70 border border-gray-600/60 cursor-not-allowed opacity-80"
+              >
+                Registration Closed
+              </button>
 
               <Link to="/marathon-event" className="flex-1">
                 <motion.button

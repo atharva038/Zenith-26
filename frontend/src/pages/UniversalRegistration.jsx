@@ -48,7 +48,7 @@ const SPORTS_DATA = {
   Football: {
     name: "Football Championship",
     venue: "SGGSIE&T Football Ground",
-    fees: { amount: 3000, note: "per team" },
+    fees: { amount: 2200, note: "per team (Men)" },
     rules: [
       "Maximum 16 players",
       "FIFA rules applicable",
@@ -58,8 +58,8 @@ const SPORTS_DATA = {
       "Age limit: 25 years",
     ],
     coordinators: [
-      { name: "Rohan Pundkare", phone: "7249886133" },
-      { name: "Srujan Pal", phone: "8788766970" },
+      { name: "Gajanan Narwade", phone: "8767462388" },
+      { name: "Daksh Bhongade", phone: "8446127690" },
     ],
   },
   Basketball: {
@@ -75,8 +75,21 @@ const SPORTS_DATA = {
       "Age limit: 25 years",
     ],
     coordinators: [
-      { name: "Uday Naukarkar", phone: "9322684201" },
-      { name: "Krushna Jadhav", phone: "8208422959" },
+      { name: "Shahaji Bhosle", phone: "8308949481" },
+    ],
+  },
+  "Basketball (3x3)": {
+    name: "Basketball (3x3) Tournament",
+    venue: "Basketball Court",
+    fees: { amount: 500, note: "per team" },
+    rules: [
+      "Maximum 5 players per team",
+      "All matches follow a knockout format",
+      "SPPU rules applicable",
+      "20 minutes early reporting compulsory",
+    ],
+    coordinators: [
+      { name: "Shahaji Bhosle", phone: "8308949481" },
     ],
   },
   Volleyball: {
@@ -98,21 +111,20 @@ const SPORTS_DATA = {
   },
   Badminton: {
     name: "Badminton Tournament",
-    fees: { boys: 1000, soloWomen: 250, mixed: 600, note: "per team" },
+    fees: { men: 1000, women: 800, note: "per team" },
     venue: "Indoor Badminton Courts",
     rules: [
-      "Boys Team: 5 players - ₹1000",
-      "Solo Women: 1 player - ₹250",
-      "Mixed Team: 2 players (1 boy + 1 girl) - ₹600",
+      "Men's Team: ₹1000",
+      "Women's Team: ₹800",
+      "Maximum 5 players per team",
       "Best of 3 games (15 points each)",
       "Bring own kit",
       "SPPU rules applicable",
       "20 minutes early reporting",
-      "Age limit: 25 years",
     ],
     coordinators: [
       { name: "Harsh Keshkar", phone: "8010529661" },
-      { name: "Aditi Phulare", phone: "8669995909" },
+      { name: "Swaraj Garud", phone: "8624884401" },
     ],
   },
   "Table Tennis": {
@@ -127,21 +139,17 @@ const SPORTS_DATA = {
     coordinators: [{ name: "Pooja Reddy", phone: "9876543217" }],
   },
   Chess: {
-    fees: { team: 500, individual: 200, note: "(mixed)" },
+    fees: { amount: 200, note: "₹200 per player" },
     name: "Chess Tournament",
     venue: "Auditorium",
     rules: [
-      "Team & Individual events (mixed)",
-      "Team: 4 players per team",
-      "Solo: Individual competition",
       "FIDE & Swiss system rules", 
       "No electronic devices",
       "Bring own chess clock",
       "20 minutes early reporting",
     ],
     coordinators: [
-      { name: "Sarthak Rahut", phone: "8788380729" },
-      { name: "Akshit Tupkar", phone: "7028455126" },
+      { name: "Shahaji Bhosle", phone: "8308949481" },
     ],
   },
   Carrom: {
@@ -213,17 +221,16 @@ const SPORTS_DATA = {
   "Kho-Kho": {
     name: "Kho-Kho Championship",
     venue: "Outdoor Sports Ground",
-    fees: { men: 1500, women: 1200, note: "per team" },
+    fees: { amount: 1500, note: "per team" },
     rules: [
       "Minimum 9, Maximum 12 players",
       "20-minute match (7+7 minutes halves, 6-minute break)",
       "Federation rules applicable",
       "20 minutes early reporting",
-      "Age limit: 25 years",
     ],
     coordinators: [
       { name: "Sairaj Shinde", phone: "8767179744" },
-      { name: "Prem Dhande", phone: "8421230555" },
+      { name: "Niraj Abhang", phone: "8468954574" },
     ],
   },
   Hockey: {
@@ -258,19 +265,16 @@ const SPORTS_DATA = {
   Handball: {
     name: "Handball Championship",
     venue: "Outdoor Sports Ground",
-    fees: { boys: 1500, girls: 1500, note: "per team" },
+    fees: { amount: 200, note: "per team" },
     rules: [
-      "Boys Team: 9-16 players - ₹1500",
-      "Girls Team: 9-16 players - ₹1500",
+      "Minimum 9, Maximum 16 players per team",
       "25-minute match (10+10 minutes halves, 5-minute break)",
       "Rolling substitutions allowed",
       "20 minutes early reporting",
       "Disqualification if absent",
-      "Age limit: 25 years",
     ],
     coordinators: [
-      { name: "Aditya Joshi", phone: "7820939780" },
-      { name: "Amarja Dhepe", phone: "9552110021" },
+      { name: "Shahaji Bhosle", phone: "8308949481" },
     ],
   },
   "Rink Football": {
@@ -409,7 +413,7 @@ const TEAM_SPORTS_CONFIG = {
 const UniversalRegistration = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const isZenithEventEnded = true;
+  const isZenithEventEnded = false;
   
   // Check registration status with separate toggles (MUST be before any conditional returns)
   const { 

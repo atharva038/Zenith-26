@@ -5,14 +5,14 @@ const settingsSchema = new mongoose.Schema(
     // Cricket Registration Toggle
     isCricketRegistrationOpen: {
       type: Boolean,
-      default: false,
+      default: true,
       required: true,
     },
     
     // Other Sports Registration Toggle (Football, Basketball, etc.)
     isOtherSportsRegistrationOpen: {
       type: Boolean,
-      default: false,
+      default: true,
       required: true,
     },
     
@@ -20,7 +20,7 @@ const settingsSchema = new mongoose.Schema(
     // Will be removed in future versions
     isRegistrationOpen: {
       type: Boolean,
-      default: false,
+      default: true,
       required: true,
     },
     
@@ -39,7 +39,7 @@ const settingsSchema = new mongoose.Schema(
     // Additional settings can be added here
     registrationMessage: {
       type: String,
-      default: "Registrations will open soon. Stay tuned!",
+      default: "Registrations are open! Register via the official Google Form.",
     },
     
     registrationStartDate: {
@@ -62,10 +62,10 @@ settingsSchema.statics.getSettings = async function () {
   if (!settings) {
     // Create default settings if none exist
     settings = await this.create({
-      isCricketRegistrationOpen: false,
-      isOtherSportsRegistrationOpen: false,
-      isRegistrationOpen: false, // Legacy field
-      registrationMessage: "Registrations will open soon. Stay tuned!",
+      isCricketRegistrationOpen: true,
+      isOtherSportsRegistrationOpen: true,
+      isRegistrationOpen: true, // Legacy field
+      registrationMessage: "Registrations are open! Register via the official Google Form.",
       paymentQrUrl: process.env.MAIN_ZENITH_QR_URL || "",
     });
   }
