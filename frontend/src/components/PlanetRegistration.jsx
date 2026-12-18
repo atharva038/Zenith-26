@@ -429,7 +429,7 @@ const PlanetRegistration = ({planetName, onClose}) => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 bg-white/5 rounded-lg p-4">
           <div className="text-center">
             <p className="text-purple-300 text-sm">Event Dates</p>
-            <p className="text-white font-semibold">Feb 20-22, 2026</p>
+            <p className="text-white font-semibold">Dec 26-28, 2026</p>
           </div>
           {event.venue && (
             <div className="text-center">

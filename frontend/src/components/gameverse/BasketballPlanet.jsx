@@ -261,7 +261,7 @@ function BasketballHoop({ position, scale = 1 }) {
 /* -----------------------------------------------------------
     🏀 Main Basketball Planet Component
 -------------------------------------------------------------*/
-export default function BasketballPlanet({ position, onClick, hovered, setHovered }) {
+export default function BasketballPlanet({ position, onClick, hovered, setHovered, label = "BASKETBALL" }) {
   const groupRef = useRef();
   const planetRef = useRef();
   const glowRef = useRef();
@@ -370,7 +370,7 @@ export default function BasketballPlanet({ position, onClick, hovered, setHovere
         maxWidth={6}
         renderOrder={999}
       >
-        BASKETBALL
+        {label}
       </Text>
 
       {/* Lighting */}

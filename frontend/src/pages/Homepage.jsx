@@ -25,6 +25,7 @@ import MentorsSection from "../components/MentorsSection";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import PageLikePoll from "../components/PageLikePoll";
+import { SPORTS_GOOGLE_FORM_URL } from "../config/registration";
 import logo from "../assets/logo.png";
 
 // Register GSAP ScrollTrigger
@@ -260,7 +261,11 @@ export default function Homepage() {
           {/* Registration Buttons - Compact Skewed Cards */}
           <div className="mt-6 sm:mt-8 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 w-full max-w-5xl mx-auto px-3 sm:px-4">
             {/* Cricket - Featured with Badge */}
-            <Link to="/register-sports?sport=Cricket">
+            <a
+              href={SPORTS_GOOGLE_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <motion.div
                 className="relative group h-full"
                 initial={{opacity: 0, x: -20}}
@@ -310,7 +315,7 @@ export default function Homepage() {
                   </div>
                 </motion.button>
               </motion.div>
-            </Link>
+            </a>
 
             {/* Browse All Sports */}
             <Link to="/sports">
@@ -348,7 +353,11 @@ export default function Homepage() {
             </Link>
 
             {/* Register for Sports */}
-            <Link to="/register">
+            <a
+              href={SPORTS_GOOGLE_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <motion.div
                 className="relative group h-full"
                 initial={{opacity: 0, x: -20}}
@@ -380,7 +389,7 @@ export default function Homepage() {
                   </div>
                 </motion.button>
               </motion.div>
-            </Link>
+            </a>
 
             {/* Marathon */}
             <Link to="/marathon">

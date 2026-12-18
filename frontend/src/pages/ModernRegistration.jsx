@@ -11,7 +11,7 @@ const SPORTS_DATA = {
   Football: {
     name: "Football Championship",
     venue: "SGGSIE&T Football Ground",
-    fees: { amount: 3000, note: "per team" },
+    fees: { amount: 2200, note: "per team (Men)" },
     rules: [
       "Maximum 16 players per team (11 playing + 5 substitutes)",
       "Two halves of 45 minutes each",
@@ -68,7 +68,7 @@ const SPORTS_DATA = {
   },
   Badminton: {
     name: "Badminton Tournament",
-    fees: { boys: 1000, soloWomen: 250, mixed: 600, note: "per team" },
+    fees: { men: 1000, women: 800, note: "per team" },
     venue: "Indoor Badminton Courts",
     rules: [
       "Boys Team: 5 players - ₹1000",
@@ -85,7 +85,7 @@ const SPORTS_DATA = {
   Handball: {
     name: "Handball Championship",
     venue: "Outdoor Sports Ground",
-    fees: { amount: 1500, note: "per team" },
+    fees: { amount: 200, note: "per team" },
     rules: [
       "Maximum 14 players per team (7 playing + 7 substitutes)",
       "Two halves of 30 minutes each",
@@ -138,7 +138,7 @@ const SPORTS_DATA = {
   "Kho-Kho": {
     name: "Kho-Kho Championship",
     venue: "Outdoor Sports Ground",
-    fees: { men: 1500, women: 1200, note: "per team" },
+    fees: { amount: 1500, note: "per team" },
     rules: [
       "Maximum 15 players per team (9 playing + 6 substitutes)",
       "Two innings of 9 minutes each",

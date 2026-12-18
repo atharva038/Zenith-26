@@ -60,6 +60,7 @@ const eventSchema = new mongoose.Schema(
         "Cricket",
         "Football",
         "Basketball",
+        "Basketball (3x3)",
         "Volleyball",
         "Badminton",
         "Table Tennis",

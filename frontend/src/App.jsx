@@ -42,8 +42,7 @@ import CoordinatorLogin from "./pages/coordinator/CoordinatorLogin";
 import CoordinatorDashboard from "./pages/coordinator/CoordinatorDashboard";
 
 import "lenis/dist/lenis.css";
-import UniversalRegistration from "./pages/UniversalRegistration";
-import ModernRegistration from "./pages/ModernRegistration";
+import SportsRegistrationRedirect from "./pages/SportsRegistrationRedirect";
 import RegisterPage from "./pages/RegisterPage";
 import MarathonRegistration from "./pages/MarathonRegistration";
 import MarathonTermsAndConditions from "./pages/MarathonTermsAndConditions";
@@ -76,14 +75,14 @@ function App() {
               <Route path="/gameverse" element={<GameVerse />} />
               <Route path="/sports" element={<SportsGrid />} />
 
-              {/* Universal Sports Registration */}
+              {/* Universal Sports Registration - Redirect to Google Form */}
               <Route
                 path="/register-sports"
-                element={<UniversalRegistration />}
+                element={<SportsRegistrationRedirect />}
               />
               <Route
                 path="/register-sports-modern"
-                element={<ModernRegistration />}
+                element={<SportsRegistrationRedirect />}
               />
               <Route path="/register" element={<RegisterPage />} />
 

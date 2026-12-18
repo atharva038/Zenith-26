@@ -1,7 +1,20 @@
+import {useState} from "react";
 import {Link} from "react-router-dom";
 import {motion} from "framer-motion";
+import {toast} from "react-toastify";
+import {SPORTS_GOOGLE_FORM_URL, EVENT_DATES_SHORT} from "../config/registration";
 
 const RegisterPage = () => {
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const copyToClipboard = (text) => {
+    if (navigator?.clipboard?.writeText) {
+      navigator.clipboard.writeText(text);
+      setCopiedLink(true);
+      toast.success("Google Form link copied to clipboard!");
+      setTimeout(() => setCopiedLink(false), 2500);
+    }
+  };
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 relative overflow-hidden">
       {/* Animated Background */}
@@ -110,7 +123,7 @@ const RegisterPage = () => {
               />
             </svg>
             <span className="text-purple-300 font-semibold">
-              26 December 2026
+              {EVENT_DATES_SHORT}
             </span>
           </div>
 
@@ -119,24 +132,51 @@ const RegisterPage = () => {
             initial={{opacity: 0, scale: 0.9}}
             animate={{opacity: 1, scale: 1}}
             transition={{delay: 0.3, duration: 0.5}}
-            className="mb-12 px-8 py-8 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-2xl border border-purple-500/20"
+            className="mb-12 px-8 py-8 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-2xl border border-purple-500/20 space-y-6"
           >
-            <div className="mb-6">
+            <div>
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
                 🏆 Sports Registration Open!
               </h2>
               <p className="text-gray-300 text-lg">
-                Choose from 15+ exciting sports including Cricket, Football, Basketball, and more!
+                Choose from 14 exciting sports including Cricket, Football, Basketball (5x5 &amp; 3x3), Volleyball, and more!
               </p>
             </div>
             
-            {/* Register Button */}
-            <Link
-              to="/gameverse"
-              className="inline-block px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold text-lg rounded-xl hover:scale-105 transition-transform shadow-lg shadow-purple-500/50"
-            >
-              Explore Sports & Register →
-            </Link>
+            {/* Register Button - Google Form */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <a
+                href={SPORTS_GOOGLE_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold text-lg rounded-xl hover:scale-105 transition-transform shadow-lg shadow-purple-500/50"
+              >
+                <span>Register Now (Google Form)</span>
+                <span>↗</span>
+              </a>
+              <Link
+                to="/sports"
+                className="inline-flex items-center gap-2 px-6 py-4 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-base rounded-xl transition-all"
+              >
+                View All Sports &amp; Fees →
+              </Link>
+            </div>
+
+            {/* Copyable Google Form URL */}
+            <div className="max-w-lg mx-auto">
+              <div className="flex items-center justify-between gap-2 bg-black/50 border border-purple-500/30 rounded-xl px-4 py-2.5">
+                <span className="text-xs sm:text-sm text-purple-300 font-mono truncate select-all">
+                  {SPORTS_GOOGLE_FORM_URL}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => copyToClipboard(SPORTS_GOOGLE_FORM_URL)}
+                  className="shrink-0 px-3 py-1 bg-purple-500/20 hover:bg-purple-500/30 text-purple-200 border border-purple-500/30 rounded-lg text-xs font-semibold transition-colors"
+                >
+                  {copiedLink ? "✓ Copied" : "Copy"}
+                </button>
+              </div>
+            </div>
           </motion.div>
 
           {/* Marathon Registration - NOW OPEN! */}
@@ -286,7 +326,7 @@ const RegisterPage = () => {
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
               </svg>
-              <span className="font-medium">Registration closes on February 10, 2026</span>
+              <span className="font-medium">Submit your runner details and payment confirmation via Google Form</span>
             </motion.div>
           </motion.div>
 
