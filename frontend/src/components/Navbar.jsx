@@ -1,5 +1,6 @@
 import {useState} from "react";
 import {Link, useLocation} from "react-router-dom";
+import {SPORTS_GOOGLE_FORM_URL} from "../config/registration";
 
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -13,7 +14,7 @@ const Navbar = () => {
         className="text-[#ffb77a] font-bold text-xl tracking-wide"
         style={{textShadow: "0 2px 12px rgba(255,140,40,0.18)"}}
       >
-        Zenith 2026
+        Zenith 2026-27
       </Link>
 
       {/* Desktop Menu */}
@@ -56,12 +57,14 @@ const Navbar = () => {
         >
           Gallery
         </Link>
-        <Link
-          to="/register"
+        <a
+          href={SPORTS_GOOGLE_FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="text-[#ffb77a] font-semibold hover:text-[#ffd4a8] transition-colors"
         >
           Register
-        </Link>
+        </a>
       </div>
 
       {/* Mobile Menu Button */}
@@ -147,13 +150,15 @@ const Navbar = () => {
             >
               Gallery
             </Link>
-            <Link
-              to="/register"
+            <a
+              href={SPORTS_GOOGLE_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-[#ffb77a] font-semibold"
               onClick={() => setMobileMenuOpen(false)}
             >
               Register
-            </Link>
+            </a>
           </div>
         </div>
       )}
