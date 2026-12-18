@@ -1,6 +1,7 @@
 import {motion} from "framer-motion";
 import {Link} from "react-router-dom";
 import {Instagram, Mail, Phone, MapPin} from "lucide-react";
+import {SPORTS_GOOGLE_FORM_URL} from "../config/registration";
 import logo from "../assets/logo.png";
 
 const Footer = () => {
@@ -83,12 +84,14 @@ const Footer = () => {
               >
                 Gallery
               </Link>
-              <Link
-                to="/register"
+              <a
+                href={SPORTS_GOOGLE_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-gray-300 hover:text-[#ffb36a] transition-colors duration-300 font-medium py-2 text-sm text-center block"
               >
                 Register
-              </Link>
+              </a>
             </motion.div>
           </div>
 

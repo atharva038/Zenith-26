@@ -46,7 +46,6 @@ import SportsRegistrationRedirect from "./pages/SportsRegistrationRedirect";
 import RegisterPage from "./pages/RegisterPage";
 import MarathonRegistration from "./pages/MarathonRegistration";
 import MarathonTermsAndConditions from "./pages/MarathonTermsAndConditions";
-import WomenTournamentPage from "./pages/WomenTournamentPage";
 import TshirtDistribution from "./pages/TshirtDistribution";
 import Gallery from "./pages/Gallery";
 import MeetOurTeam from "./pages/MeetOurTeam";
@@ -94,10 +93,10 @@ function App() {
                 element={<MarathonTermsAndConditions />}
               />
 
-              {/* Women's Tournament Route - NEW */}
+              {/* Women's Tournament removed - redirect to home */}
               <Route
                 path="/women-tournament"
-                element={<WomenTournamentPage />}
+                element={<Navigate to="/home" replace />}
               />
 
               {/* Gallery Route */}

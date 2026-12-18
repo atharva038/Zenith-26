@@ -413,7 +413,7 @@ const TEAM_SPORTS_CONFIG = {
 const UniversalRegistration = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const isZenithEventEnded = true;
+  const isZenithEventEnded = false;
   
   // Check registration status with separate toggles (MUST be before any conditional returns)
   const { 

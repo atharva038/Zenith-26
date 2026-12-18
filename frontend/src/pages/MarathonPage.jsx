@@ -141,7 +141,7 @@ const translations = {
     cashPrizes: "Cash Prizes (Top 3)",
     registrationFee: "Registration Fee:",
     perPerson: "/ person",
-    registerNow: "Register Now →",
+    registerNow: "Registration Closed",
     route: "Route",
     
     // Schedule
@@ -159,8 +159,8 @@ const translations = {
     // Final CTA
     finalCtaTitle: "Ready to Run?",
     finalCtaSubtitle: "Join 500+ runners in making history at the first-ever SGGSIE&T campus marathon.",
-    finalCtaButton: "Register for ₹99",
-    finalCtaNote: "Limited slots available. Register now!",
+    finalCtaButton: "Registration Closed",
+    finalCtaNote: "Marathon registrations are now closed.",
     
     // Language toggle
     switchLang: "मराठी",
@@ -245,7 +245,7 @@ const translations = {
     cashPrizes: "रोख बक्षिसे (टॉप ३)",
     registrationFee: "नोंदणी शुल्क:",
     perPerson: "/ व्यक्ती",
-    registerNow: "आता नोंदणी करा →",
+    registerNow: "नोंदणी बंद आहे",
     route: "मार्ग",
     
     // Schedule
@@ -263,8 +263,8 @@ const translations = {
     // Final CTA
     finalCtaTitle: "धावायला तयार?",
     finalCtaSubtitle: "SGGSIE&T कॅम्पसच्या पहिल्या मॅरेथॉनमध्ये ५००+ धावपटूंसोबत इतिहास घडवा.",
-    finalCtaButton: "₹९९ मध्ये नोंदणी करा",
-    finalCtaNote: "मर्यादित जागा उपलब्ध. आत्ताच नोंदणी करा!",
+    finalCtaButton: "नोंदणी बंद आहे",
+    finalCtaNote: "मॅरेथॉन नोंदणी आता बंद झाली आहे.",
     
     // Language toggle
     switchLang: "English",
@@ -1837,8 +1837,9 @@ const MarathonPage = () => {
                   </span>
                 </div>
                 <button
-                  onClick={() => navigate("/marathon")}
-                  className="px-8 py-4 rounded-full font-bold text-white bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 hover:shadow-xl hover:shadow-orange-500/20 transition-all duration-300 text-lg"
+                  type="button"
+                  disabled
+                  className="px-8 py-4 rounded-full font-bold text-gray-300 bg-gray-700/70 border border-gray-600/60 cursor-not-allowed opacity-80 text-lg"
                   style={{ fontFamily: language === 'mr' ? marathiFonts.body : undefined }}
                 >
                   {t.registerNow}
@@ -2052,8 +2053,9 @@ const MarathonPage = () => {
             </p>
 
             <button
-              onClick={() => navigate("/marathon")}
-              className="px-12 py-5 rounded-full font-bold text-xl text-black bg-gradient-to-r from-yellow-400 via-orange-400 to-red-500 hover:shadow-2xl hover:shadow-orange-500/40 transition-all transform hover:scale-105"
+              type="button"
+              disabled
+              className="px-12 py-5 rounded-full font-bold text-xl text-gray-300 bg-gray-700/70 border border-gray-600/60 cursor-not-allowed opacity-80"
               style={{ fontFamily: language === 'mr' ? marathiFonts.body : undefined }}
             >
               🏃 {t.finalCtaButton}
