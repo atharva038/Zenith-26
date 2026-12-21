@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import PageLikePoll from "../components/PageLikePoll";
 import { SPORTS_GOOGLE_FORM_URL, EVENT_DATES_DISPLAY } from "../config/registration";
+import { getSportCoordinators } from "../config/coordinators";
 
 // Enhanced keyframes for premium animations
 const premiumKeyframes = `
@@ -78,10 +79,7 @@ const sportsData = [
       "Teams must arrive at least 20 minutes prior to the scheduled game",
       "Failure to be present for the scheduled game will result in disqualification",
     ],
-    coordinators: [
-      { name: "Gajanan Narwade", phone: "8767462388" },
-      { name: "Daksh Bhongade", phone: "8446127690" },
-    ],
+    coordinators: getSportCoordinators("FOOTBALL"),
     registrationStatus: "open",
   },
   {
@@ -110,9 +108,7 @@ const sportsData = [
       "For any uncertainties regarding player identification, event management decision is final",
       "A maximum of 12 players is permitted on each team",
     ],
-    coordinators: [
-      { name: "Shahaji Bhosle", phone: "8308949481" },
-    ],
+    coordinators: getSportCoordinators("BASKETBALL (5X5)"),
     registrationStatus: "open",
   },
   {
@@ -143,10 +139,7 @@ const sportsData = [
       "Matches on turf wickets; Impact Player rule allowed from pre-registered list",
       "Umpire's decisions are final; no protests allowed",
     ],
-    coordinators: [
-      { name: "Shivraj Jadhav", phone: "9075636519" },
-      { name: "Atharva Kulkarni", phone: "8080988532" },
-    ],
+    coordinators: getSportCoordinators("CRICKET"),
     registrationStatus: "open",
   },
   {
@@ -175,9 +168,7 @@ const sportsData = [
       "Maximum 12 players permitted on each team",
       "Teams must arrive at least 20 minutes prior to the scheduled game",
     ],
-    coordinators: [
-      { name: "Swanand Thakre", phone: "8446554409" },
-    ],
+    coordinators: getSportCoordinators("VOLLEYBALL"),
     registrationStatus: "open",
   },
   {
@@ -207,10 +198,7 @@ const sportsData = [
       "Best of 3 games, with each game played to 15 points",
       "Referee's decision is final, and no protests will be accepted",
     ],
-    coordinators: [
-      { name: "Harsh Keshkar", phone: "8010529661" },
-      { name: "Swaraj Garud", phone: "8624884401" },
-    ],
+    coordinators: getSportCoordinators("BADMINTON"),
     registrationStatus: "open",
   },
   {
@@ -239,9 +227,7 @@ const sportsData = [
       "Teams should arrive at least 20 minutes prior to the scheduled game time",
       "Disqualification if not present at scheduled game time",
     ],
-    coordinators: [
-      { name: "Shahaji Bhosle", phone: "8308949481" },
-    ],
+    coordinators: getSportCoordinators("HANDBALL"),
     registrationStatus: "open",
   },
   {
@@ -271,10 +257,7 @@ const sportsData = [
       "Kabaddi Federation of India rules apply",
       "Teams must report at least 20 minutes before the scheduled game",
     ],
-    coordinators: [
-      { name: "Yuvraj Patil", phone: "9657715610" },
-      { name: "Yash Jadhav", phone: "9137555855" },
-    ],
+    coordinators: getSportCoordinators("KABADDI"),
     registrationStatus: "open",
   },
   {
@@ -304,9 +287,7 @@ const sportsData = [
       "Any participant engaging in malpractice will be disqualified",
       "Candidates should arrive at least 20 minutes prior to scheduled game",
     ],
-    coordinators: [
-      { name: "Shahaji Bhosle", phone: "8308949481" },
-    ],
+    coordinators: getSportCoordinators("CHESS"),
     registrationStatus: "open",
   },
   {
@@ -335,10 +316,7 @@ const sportsData = [
       "Yellow card incurs a 2-minute suspension",
       "Teams must arrive at least 20 minutes before scheduled game",
     ],
-    coordinators: [
-      { name: "Gajanan Narwade", phone: "8767462388" },
-      { name: "Daksh Bhongade", phone: "8446127690" },
-    ],
+    coordinators: getSportCoordinators("RINK FOOTBALL"),
     registrationStatus: "open",
   },
   {
@@ -366,10 +344,7 @@ const sportsData = [
       "Kho-Kho Federation of India rules apply",
       "Teams are required to arrive at least 20 minutes prior to scheduled start",
     ],
-    coordinators: [
-      { name: "Sairaj Shinde", phone: "8767179744" },
-      { name: "Niraj Abhang", phone: "8468954574" },
-    ],
+    coordinators: getSportCoordinators("KHO-KHO"),
     registrationStatus: "open",
   },
   {
@@ -398,9 +373,7 @@ const sportsData = [
       "Late arrivals will lead to disqualification",
       "Event management decision on player identification is final",
     ],
-    coordinators: [
-      { name: "Shahaji Bhosle", phone: "8308949481" },
-    ],
+    coordinators: getSportCoordinators("ATHLETICS"),
     registrationStatus: "open",
   },
   {
@@ -429,9 +402,7 @@ const sportsData = [
       "Bring your own powerlifting accessories",
       "Weight categories align with international rules",
     ],
-    coordinators: [
-      { name: "Shahaji Bhosle", phone: "8308949481" },
-    ],
+    coordinators: getSportCoordinators("POWERLIFTING"),
     registrationStatus: "open",
   },
   {
@@ -460,9 +431,7 @@ const sportsData = [
       "Each team is allowed a maximum of 8 players",
       "Event management decision on player identification is final",
     ],
-    coordinators: [
-      { name: "Shahaji Bhosle", phone: "8308949481" },
-    ],
+    coordinators: getSportCoordinators("TUG OF WAR"),
     registrationStatus: "open",
   },
   {
@@ -493,9 +462,7 @@ const sportsData = [
       "All matches will follow a knockout format",
       "Spot registration is available before the first knockout round begins",
     ],
-    coordinators: [
-      { name: "Shahaji Bhosle", phone: "8308949481" },
-    ],
+    coordinators: getSportCoordinators("BASKETBALL (3X3)"),
     registrationStatus: "open",
   },
 ];
@@ -824,6 +791,32 @@ const SportsGrid = () => {
                             {sport.registrationFee}
                           </span>
                         </div>
+
+                        {sport.coordinators && sport.coordinators.length > 0 && (
+                          <div className="pt-2 mt-2 border-t border-white/15 space-y-1">
+                            <p className="text-[11px] uppercase tracking-wider text-orange-300 font-semibold">
+                              Student Coordinator{sport.coordinators.length > 1 ? "s" : ""}
+                            </p>
+                            {sport.coordinators.map((coord, idx) => (
+                              <div key={idx} className="flex items-center justify-between gap-2 text-xs">
+                                <span
+                                  className="truncate text-gray-200 font-medium"
+                                  style={{ textShadow: "0 1px 4px rgba(0,0,0,0.9)" }}
+                                >
+                                  {coord.name}
+                                </span>
+                                <a
+                                  href={`tel:+91${(coord.phone || coord.contact || "").replace(/\s+/g, "")}`}
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="shrink-0 text-orange-300 hover:text-orange-200 font-mono"
+                                  style={{ textShadow: "0 1px 4px rgba(0,0,0,0.9)" }}
+                                >
+                                  📞 {coord.displayPhone || coord.phone || coord.contact}
+                                </a>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
                       {/* CTA Button */}
@@ -978,11 +971,11 @@ const SportsGrid = () => {
                     </ul>
                   </div>
 
-                  {/* Game Coordinators */}
+                  {/* Student Coordinators */}
                   {selectedSport.coordinators && selectedSport.coordinators.length > 0 && (
                     <div>
                       <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-                        <span className="text-orange-500">📞</span> Game Coordinators
+                        <span className="text-orange-500">📞</span> Student Coordinators
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         {selectedSport.coordinators.map((coord, index) => (
@@ -994,10 +987,10 @@ const SportsGrid = () => {
                               {coord.name}
                             </p>
                             <a
-                              href={`tel:${coord.phone || coord.contact}`}
+                              href={`tel:+91${(coord.phone || coord.contact || "").replace(/\s+/g, "")}`}
                               className="text-sm text-orange-500 hover:text-orange-400 transition-colors font-mono"
                             >
-                              📱 {coord.phone || coord.contact}
+                              📱 +91 {coord.displayPhone || coord.phone || coord.contact}
                             </a>
                           </div>
                         ))}

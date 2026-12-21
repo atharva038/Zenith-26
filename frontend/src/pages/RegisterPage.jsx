@@ -3,6 +3,7 @@ import {Link} from "react-router-dom";
 import {motion} from "framer-motion";
 import {toast} from "react-toastify";
 import {SPORTS_GOOGLE_FORM_URL, EVENT_DATES_SHORT} from "../config/registration";
+import {SPORT_COORDINATORS_DIRECTORY} from "../config/coordinators";
 
 const RegisterPage = () => {
   const [copiedLink, setCopiedLink] = useState(false);
@@ -290,6 +291,54 @@ const RegisterPage = () => {
                   <span>{sport.icon}</span>
                   <span className="text-gray-400 text-sm">{sport.name}</span>
                 </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Student Event Coordinators Contact Directory */}
+          <motion.div
+            initial={{opacity: 0, y: 20}}
+            animate={{opacity: 1, y: 0}}
+            transition={{delay: 0.9}}
+            className="mt-16 text-left"
+          >
+            <div className="text-center mb-8">
+              <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                📞 Student Event Coordinators
+              </h3>
+              <p className="text-gray-400 text-sm">
+                Reach out to the student coordinators below for sport-specific queries
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {SPORT_COORDINATORS_DIRECTORY.map((entry) => (
+                <div
+                  key={entry.sport}
+                  className="bg-white/5 backdrop-blur-sm border border-purple-500/20 hover:border-purple-400/40 rounded-xl p-4 transition-colors"
+                >
+                  <h4 className="text-base font-bold text-purple-300 mb-2.5">
+                    {entry.sport}
+                  </h4>
+                  <div className="space-y-2">
+                    {entry.coordinators.map((coord) => (
+                      <div
+                        key={`${entry.sport}-${coord.phone}`}
+                        className="flex items-center justify-between gap-2 text-sm"
+                      >
+                        <span className="text-gray-200 font-medium">
+                          {coord.name}
+                        </span>
+                        <a
+                          href={`tel:+91${coord.phone}`}
+                          className="shrink-0 text-purple-300 hover:text-purple-200 font-mono text-xs"
+                        >
+                          📱 {coord.displayPhone}
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </motion.div>
