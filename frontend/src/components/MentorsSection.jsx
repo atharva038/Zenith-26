@@ -17,36 +17,33 @@ const MENTORS_DATA = [
   },
   {
     id: 2,
-    name: "Prof.S.B.Dethe",
+    name: "Dr. Madhav Vaidya",
     role: "Dean",
-    designation: "Student Affairs",
-    image:
-      "https://res.cloudinary.com/dvmsho3pj/image/upload/v1767595192/zenith-26/img/mentors/dean-sb-dethe.jpg",
+    designation: "Student Activities",
+    image: "/img/mentors/madhav-vaidya.jpg",
     gradient: "from-pink-600 to-purple-600",
     description:
-      "Zenith is a state level sports event organized by the students of SGGSIE&T consisting of various sports like basketball, football, volleyball, etc. various teams from all over the state of Maharashtra compete to celebrate the eternal glory. In an all one of the best events in the state, with all the fun and enjoyment for complete 3 days.",
+      "Zenith is a state level sports event organized by the students of SGGSIE&T consisting of diverse sporting competitions where teams from across Maharashtra compete to celebrate athletic excellence, teamwork, and sportsmanship over three unforgettable days.",
   },
   {
     id: 3,
-    name: "Dr. Jeet Patil",
+    name: "Dr. Lalit Toke",
     role: "Faculty Coordinator",
     // designation: "Sports Committee",
-    image:
-      "https://res.cloudinary.com/dvmsho3pj/image/upload/v1767595478/zenith-26/img/mentors/faculty-coordinator-jeet-patil.jpg",
+    image: "/img/mentors/lalit-toke.jpg",
     gradient: "from-orange-600 to-red-600",
     description:
-      "Zenith is the festival of the sports organised by the sggs from decade for all the students around the Maharashtra. zenith sports teach us organized, well structure, dynamic behaviour of life so enjoy zenith 6. खेळाच्या जिद्धिने, खेळाच्या सामर्थ्याने, खेळाचे भविष्य बनवुया चला zenith २५ खेळुया",
+      "Zenith reflects the spirit, discipline, and organizational excellence of our students. Through sporting competition and teamwork, we aim to build resilience, leadership, and lifelong camaraderie across every participating campus.",
   },
   {
     id: 4,
-    name: "Mr. Tilak Jadhao",
-    role: "Faculty Coordinator",
+    name: "Dr. Dipak Wagre",
+    role: "Faculty Co-Coordinator",
     // designation: "Sports Committee",
-    image:
-      "https://res.cloudinary.com/dvmsho3pj/image/upload/e_background_removal/v1767595695/zenith-26/img/mentors/faculty-coordinator-tilak-jadhao",
+    image: "/img/mentors/dipak-wagre.jpg",
     gradient: "from-teal-600 to-cyan-600",
     description:
-      "As a dedicated faculty coordinator, I believe in fostering a spirit of healthy competition and sportsmanship among students. Zenith provides an excellent platform for students to develop leadership skills, teamwork, and resilience while pursuing sporting excellence. Together, we create memories that last a lifetime.",
+      "Guiding and empowering student athletes to compete with integrity and passion is at the heart of Zenith. Together with our dedicated student coordinators, we strive to deliver an inspiring and fair sporting experience.",
   },
   {
     id: 5,
@@ -129,11 +126,11 @@ const MentorCard = ({mentor, index}) => {
             }}
             transition={{duration: 0.5}}
           >
-            {mentor.image.startsWith("http") ? (
+            {mentor.image.startsWith("http") || mentor.image.startsWith("/") ? (
               <img
                 src={mentor.image}
                 alt={mentor.name}
-                className="w-32 h-32 rounded-full object-cover border-4 border-white/20 shadow-lg"
+                className="w-32 h-32 rounded-full object-cover object-top border-4 border-white/20 shadow-lg"
               />
             ) : (
               <span className="text-8xl">{mentor.image}</span>
