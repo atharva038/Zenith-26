@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import logo from "../assets/logo.png";
 
 const RegistrationClosed = ({ message, startDate, endDate }) => {
   return (
@@ -16,15 +17,12 @@ const RegistrationClosed = ({ message, startDate, endDate }) => {
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <Link to="/home" className="flex items-center gap-3">
             <img
-              src="/zenith-logo.svg"
+              src={logo}
               alt="Zenith"
-              className="h-10 w-10 md:h-12 md:w-12"
-              onError={(e) => {
-                e.target.style.display = "none";
-              }}
+              className="h-10 w-auto md:h-12"
             />
             <span className="text-white font-bold text-xl md:text-2xl">
-              ZENITH <span className="text-purple-400">'26</span>
+              ZENITH <span className="text-purple-400">2026-27</span>
             </span>
           </Link>
           <Link
