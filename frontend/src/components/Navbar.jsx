@@ -1,6 +1,7 @@
 import {useState} from "react";
 import {Link, useLocation} from "react-router-dom";
 import {SPORTS_GOOGLE_FORM_URL} from "../config/registration";
+import logo from "../assets/logo.png";
 
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -11,10 +12,11 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 px-9 py-5 flex justify-between items-center z-[600] bg-black/40 backdrop-blur-md border-b border-[#3a2416]">
       <Link
         to="/home"
-        className="text-[#ffb77a] font-bold text-xl tracking-wide"
+        className="flex items-center gap-3 text-[#ffb77a] font-bold text-xl tracking-wide"
         style={{textShadow: "0 2px 12px rgba(255,140,40,0.18)"}}
       >
-        Zenith 2026-27
+        <img src={logo} alt="Zenith Logo" className="h-9 w-auto" />
+        <span>Zenith 2026-27</span>
       </Link>
 
       {/* Desktop Menu */}
