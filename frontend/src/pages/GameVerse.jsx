@@ -290,7 +290,7 @@ const sportsData = [
     date: EVENT_DATES_DISPLAY,
     venue: "Main Stadium Arena",
     teamSize: "Men only - Maximum 16 players",
-    registrationFee: "Men: ₹2200 per team",
+    registrationFee: "Men: ₹3800 per team",
     rules: [
       "Maximum 16 players permitted per team",
       "Standard football kit is required",
@@ -549,7 +549,7 @@ const sportsData = [
     date: EVENT_DATES_DISPLAY,
     venue: "Indoor Sports Arena",
     teamSize: "Both (Men & Women) - Boys: 6 playing | Girls: 7 playing, Max 10",
-    registrationFee: "Men: ₹3800 | Women: ₹1500 per team",
+    registrationFee: "Men: ₹2200 | Women: ₹1500 per team",
     rules: [
       "Each team is allowed a maximum of 10 players",
       "Teams made up of 6 players for boys and 7 players for girls",

@@ -11,7 +11,7 @@ const SPORTS_DATA = {
   Football: {
     name: "Football Championship",
     venue: "SGGSIE&T Football Ground",
-    fees: { amount: 2200, note: "per team (Men)" },
+    fees: { amount: 3800, note: "per team (Men)" },
     rules: [
       "Maximum 16 players per team (11 playing + 5 substitutes)",
       "Two halves of 45 minutes each",
@@ -128,7 +128,7 @@ const SPORTS_DATA = {
   "Rink Football": {
     name: "Rink Football Tournament",
     venue: "Outdoor Sports Hall",
-    fees: { men: 3800, women: 1500, note: "per team" },
+    fees: { men: 2200, women: 1500, note: "per team" },
     rules: ["5-a-side football", "Smaller playing area", "Modified FIFA rules"],
     coordinators: [
       { name: "Onkar Sahane", phone: "8767192671" },
