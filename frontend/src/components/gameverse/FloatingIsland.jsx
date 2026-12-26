@@ -2487,14 +2487,15 @@ export default function FloatingIsland({
     );
   }
 
-  // Special rendering for BASKETBALL (5X5) - Premium Court Planet
-  if (sportName === "BASKETBALL (5X5)") {
+  // Special rendering for BASKETBALL (5X5) and BASKETBALL (3X3) - Premium Court Planet
+  if (sportName === "BASKETBALL (5X5)" || sportName === "BASKETBALL (3X3)") {
     return (
       <BasketballPlanet
         position={position}
         onClick={onClick}
         hovered={hovered}
         setHovered={setHovered}
+        label={sportName}
       />
     );
   }

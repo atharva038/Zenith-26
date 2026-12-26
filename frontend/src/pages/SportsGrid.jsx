@@ -2,9 +2,9 @@ import { useState, useEffect, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import { useRegistrationStatus } from "../hooks/useRegistrationStatus";
-import RegistrationClosed from "../components/RegistrationClosed";
 import PageLikePoll from "../components/PageLikePoll";
+import { SPORTS_GOOGLE_FORM_URL, EVENT_DATES_DISPLAY } from "../config/registration";
+import { getSportCoordinators } from "../config/coordinators";
 
 // Enhanced keyframes for premium animations
 const premiumKeyframes = `
@@ -67,26 +67,19 @@ const sportsData = [
     tier: "Premium",
     tagline: "The Beautiful Game",
     description:
-      "Experience the thrill of competitive football at ZENITH 2026. Join teams from across the nation in an epic battle for glory on the pitch.",
-    date: "February 20-22, 2026",
+      "Experience the thrill of competitive football at ZENITH 2026-27. Join teams from across the nation in an epic battle for glory on the pitch.",
+    date: EVENT_DATES_DISPLAY,
     venue: "Main Stadium Arena",
-    teamSize: "Boys only - Maximum 16 players",
-    registrationFee: "₹3000 per team",
+    teamSize: "Men only - Maximum 16 players",
+    registrationFee: "Men: ₹3800 per team",
     rules: [
-      "FIFA rules applicable",
-      "Standard kit required",
-      "20 minutes early reporting",
-      "Disqualification if absent",
-      "Age limit: 25 years",
+      "Maximum 16 players permitted per team",
+      "Standard football kit is required",
+      "Standard FIFA rules will apply",
+      "Teams must arrive at least 20 minutes prior to the scheduled game",
+      "Failure to be present for the scheduled game will result in disqualification",
     ],
-    coordinators: [
-      { name: "Rohan Pundkare", contact: "7249886133" },
-      { name: "Srujan Pal", contact: "8788766970" },
-    ],
-    coordinators: [
-      { name: "Rohan Pundkare", phone: "7249886133" },
-      { name: "Srujan Pal", phone: "8788766970" },
-    ],
+    coordinators: getSportCoordinators("FOOTBALL"),
     registrationStatus: "open",
   },
   {
@@ -104,26 +97,18 @@ const sportsData = [
     tagline: "Hoop Dreams",
     description:
       "Dribble, shoot, and slam your way to victory in high-energy basketball matches. Show off your court skills and teamwork.",
-    date: "February 20-22, 2026",
+    date: EVENT_DATES_DISPLAY,
     venue: "Outdoor Basketball Courts",
     teamSize: "Both (Men & Women) - 5 vs 5, Maximum 12 players per team",
     registrationFee: "Men: ₹2500 | Women: ₹1500 per team",
     rules: [
-      "SPPU rules applicable",
-      "20 minutes early reporting compulsory",
-      "Disqualification if absent",
-      "Player ID verification decision final",
-      "Age limit: 25 years",
-      "Maximum 12 players per team",
+      "All SPPU university regulations apply",
+      "Teams must arrive at least 20 minutes prior to the scheduled game",
+      "A team will be disqualified if it is not present for the game",
+      "For any uncertainties regarding player identification, event management decision is final",
+      "A maximum of 12 players is permitted on each team",
     ],
-    coordinators: [
-      { name: "Uday Naukarkar", contact: "9322684201" },
-      { name: "Krushna Jadhav", contact: "8208422959" },
-    ],
-    coordinators: [
-      { name: "Uday Naukarkar", phone: "9322684201" },
-      { name: "Krushna Jadhav", phone: "8208422959" },
-    ],
+    coordinators: getSportCoordinators("BASKETBALL (5X5)"),
     registrationStatus: "open",
   },
   {
@@ -140,21 +125,21 @@ const sportsData = [
     tier: "Premium",
     tagline: "Gentleman's Game",
     description:
-      "Step up to the crease and showcase your batting, bowling, and fielding skills in the most exciting cricket tournament of the year.",
-    date: "February 16-19, 2026",
+      "Step up to the crease and showcase your batting, bowling, and fielding skills in the most exciting cricket tournament of the year (Prize Pool: ₹40,000).",
+    date: EVENT_DATES_DISPLAY,
     venue: "Cricket Ground",
-    teamSize: "Boys only - 11 playing players",
-    registrationFee: "₹6500 per team (Men)",
+    teamSize: "Men only - 11 playing players",
+    registrationFee: "₹6500 per team",
     rules: [
-      "T20 format matches",
-      "Each team gets 20 overs",
-      "Powerplay rules in effect",
-      "Maximum 16 players per squad",
+      "Inning duration: 15 or 20 overs",
+      "Players wear white T-shirts and bring individual kits",
+      "Rainouts decided by a Bowl Out",
+      "Free hit for no balls; draws resolved by Super Over then total boundaries",
+      "Teams must submit player documents; bowlers can bowl max 3 or 4 overs",
+      "Matches on turf wickets; Impact Player rule allowed from pre-registered list",
+      "Umpire's decisions are final; no protests allowed",
     ],
-    coordinators: [
-      { name: "Pranav Godle", phone: "9028783635" },
-      { name: "Shahaji Bhosle", phone: "8308949481" },
-    ],
+    coordinators: getSportCoordinators("CRICKET"),
     registrationStatus: "open",
   },
   {
@@ -172,25 +157,18 @@ const sportsData = [
     tagline: "Spike It High",
     description:
       "Bump, set, spike! Join the volleyball championship and demonstrate your team coordination and athletic prowess.",
-    date: "February 20-22, 2026",
-    venue: "Beach Volleyball Arena",
+    date: EVENT_DATES_DISPLAY,
+    venue: "Volleyball Arena",
     teamSize: "Both (Men & Women) - 6 playing players, Maximum 12 per team",
     registrationFee: "Men: ₹2200 | Women: ₹1500 per team",
     rules: [
-      "Best of 3 sets (25, 25, 15 points)",
-      "FIVB rules applicable",
-      "20 minutes early reporting",
-      "Age limit: 25 years",
-      "Maximum 12 players per team",
+      "Each team must consist of 6 players and play in rotation",
+      "Best of 3 sets (first two sets to 25 points, final set to 15 points)",
+      "Official FIVB rules apply",
+      "Maximum 12 players permitted on each team",
+      "Teams must arrive at least 20 minutes prior to the scheduled game",
     ],
-    coordinators: [
-      { name: "Maitreyi Bhumbar", contact: "8788183714" },
-      { name: "Harsh Marodkar", contact: "8208016898" },
-    ],
-    coordinators: [
-      { name: "Maitreyi Bhumbar", phone: "8788183714" },
-      { name: "Harsh Marodkar", phone: "8208016898" },
-    ],
+    coordinators: getSportCoordinators("VOLLEYBALL"),
     registrationStatus: "open",
   },
   {
@@ -207,68 +185,51 @@ const sportsData = [
     tier: "Popular",
     tagline: "Smash & Win",
     description:
-      "Fast-paced rallies and powerful smashes await! Choose from Boys, Girls, or Mixed team categories.",
-    date: "February 20-21, 2026",
+      "Fast-paced rallies and powerful smashes await! Compete in Men's and Women's team categories.",
+    date: EVENT_DATES_DISPLAY,
     venue: "Indoor Sports Complex",
-    teamSize: "Boys Team: 5 players | Girls Team: 5 players | Mixed Team: 2 players (1 Boy + 1 Girl)",
-    registrationFee: "Boys: ₹1000 | Girls: ₹800 | Mixed: ₹600",
+    teamSize: "Men & Women - Maximum 5 players per team",
+    registrationFee: "Men: ₹1000 | Women: ₹800 per team",
     rules: [
-      "Three team categories available",
-      "Boys Team: 5 players - ₹1000",
-      "Girls Team: 5 players - ₹800",
-      "Mixed Team: 2 players (1 boy + 1 girl) - ₹600",
-      "Best of 3 games (15 points each)",
-      "Bring own kit",
-      "SPPU rules applicable",
-      "20 minutes early reporting",
-      "Age limit: 25 years",
+      "All rules of SPPU university are applicable",
+      "Teams must arrive at least 20 minutes prior to the scheduled game",
+      "Each team is allowed a maximum of 5 players",
+      "Teams are required to bring their own playing kits",
+      "Best of 3 games, with each game played to 15 points",
+      "Referee's decision is final, and no protests will be accepted",
     ],
-    coordinators: [
-      { name: "Harsh Keshkar", contact: "8010529661" },
-      { name: "Aditi Phulare", contact: "8669995909" },
-    ],
-    coordinators: [
-      { name: "Harsh Keshkar", phone: "8010529661" },
-      { name: "Aditi Phulare", phone: "8669995909" },
-    ],
+    coordinators: getSportCoordinators("BADMINTON"),
     registrationStatus: "open",
   },
-  // {
-  //   id: 6,
-  //   name: "HANDBALL",
-  //   icon: "🤾",
-  //   color: "#DC2626",
-  //   gradient: "from-red-600 to-rose-500",
-  //   premiumGradient: "linear-gradient(135deg, #991b1b 0%, #dc2626 50%, #f43f5e 100%)",
-  //   glowColor: "rgba(244, 63, 94, 0.4)",
-  //   statusBadge: "OPEN",
-  //   statusIcon: "🔥",
-  //   ballImage: "https://res.cloudinary.com/dvmsho3pj/image/upload/v1770888318/zenith-26/sports/zenith-26/sports/handball.jpg",
-  //   tier: "Popular",
-  //   tagline: "Fast & Furious",
-  //   description:
-  //     "High-speed action with quick passes and powerful shots! Showcase your agility and teamwork in this exciting handball tournament.",
-  //   date: "February 20-22, 2026",
-  //   venue: "Indoor Sports Arena",
-  //   teamSize: "Boys only - Minimum 9, Maximum 16 players",
-  //   registrationFee: "₹1500 per team",
-  //   rules: [
-  //     "25-minute match (10+10 minutes halves, 5-minute break)",
-  //     "Rolling substitutions allowed",
-  //     "20 minutes early reporting",
-  //     "Disqualification if absent",
-  //     "Age limit: 25 years",
-  //   ],
-  //   coordinators: [
-  //     { name: "Aditya Joshi", contact: "7820939780" },
-  //     { name: "Amarja Dhepe", contact: "9552110021" },
-  //   ],
-  //   coordinators: [
-  //     { name: "Aditya Joshi", phone: "7820939780" },
-  //     { name: "Amarja Dhepe", phone: "9552110021" },
-  //   ],
-  //   registrationStatus: "open",
-  // },
+  {
+    id: 6,
+    name: "HANDBALL",
+    icon: "🤾",
+    color: "#DC2626",
+    gradient: "from-red-600 to-rose-500",
+    premiumGradient: "linear-gradient(135deg, #991b1b 0%, #dc2626 50%, #f43f5e 100%)",
+    glowColor: "rgba(244, 63, 94, 0.4)",
+    statusBadge: "OPEN",
+    statusIcon: "🔥",
+    ballImage: "https://res.cloudinary.com/dvmsho3pj/image/upload/v1770888318/zenith-26/sports/zenith-26/sports/handball.jpg",
+    tier: "Popular",
+    tagline: "Fast & Furious",
+    description:
+      "High-speed action with quick passes and powerful shots! Showcase your agility and teamwork in this exciting handball tournament.",
+    date: EVENT_DATES_DISPLAY,
+    venue: "Handball Ground",
+    teamSize: "Minimum 9, Maximum 16 players per team",
+    registrationFee: "₹200 per team",
+    rules: [
+      "Minimum 9 players and maximum 16 players per team",
+      "25-minute game (two halves of 10 minutes each, 5-minute halftime break)",
+      "Rolling substitutions allowed throughout the game",
+      "Teams should arrive at least 20 minutes prior to the scheduled game time",
+      "Disqualification if not present at scheduled game time",
+    ],
+    coordinators: getSportCoordinators("HANDBALL"),
+    registrationStatus: "open",
+  },
   {
     id: 7,
     name: "KABADDI",
@@ -284,28 +245,19 @@ const sportsData = [
     tagline: "Raid & Defend",
     description:
       "Traditional Indian sport combining strength, strategy, and stamina. Raid the opponent's court while holding your breath!",
-    date: "February 20-22, 2026",
+    date: EVENT_DATES_DISPLAY,
     venue: "Kabaddi Arena",
     teamSize: "Both (Men & Women) - Maximum 12 players per team",
     registrationFee: "Men: ₹2200 | Women: ₹1500 per team",
     rules: [
-      "Two halves of 15 minutes",
-      "Weight limit: Up to 80 kg",
-      "Played on mat",
-      "Kabaddi Federation rules applicable",
-      "20 minutes early reporting",
-      "Age limit: 25 years",
+      "A maximum of 12 players is allowed per team",
+      "Two halves, each lasting 15 minutes",
+      "Weight limit: Players weighing up to 80 kg are permitted",
+      "All matches will take place on a mat",
+      "Kabaddi Federation of India rules apply",
+      "Teams must report at least 20 minutes before the scheduled game",
     ],
-    coordinators: [
-      { name: "Shubham Kale", contact: "7378409793" },
-      { name: "Sonam Chandel", contact: "8329513257" },
-      { name: "Chetan Bante", contact: "8263945881" },
-    ],
-    coordinators: [
-      { name: "Shubham Kale", phone: "7378409793" },
-      { name: "Sonam Chandel", phone: "8329513257" },
-      { name: "Chetan Bante", phone: "8263945881" },
-    ],
+    coordinators: getSportCoordinators("KABADDI"),
     registrationStatus: "open",
   },
   {
@@ -323,23 +275,19 @@ const sportsData = [
     tagline: "Checkmate Mastery",
     description:
       "Battle of minds! Outthink your opponents in intense chess matches. Strategic thinking and tactical brilliance will reign supreme.",
-    date: "February 20-22, 2026",
+    date: EVENT_DATES_DISPLAY,
     venue: "Conference Hall A",
-    teamSize: "Mixed - Team (4 players) & Solo",
-    registrationFee: "Team: ₹500 | Solo: ₹200",
+    teamSize: "Individual",
+    registrationFee: "₹200 per player",
     rules: [
-      "Team & Individual events (mixed)",
-      "Team: 4 players per team",
-      "Solo: Individual competition",
-      "FIDE & Swiss system rules",
-      "No electronic devices",
-      "Bring own chess clock",
-      "20 minutes early reporting",
+      "No electronic devices are permitted in the hall",
+      "Players must bring their own chess clocks",
+      "The tournament will follow FIDE and Swiss System rules",
+      "Organizer reserves the right to accept or decline any entry",
+      "Any participant engaging in malpractice will be disqualified",
+      "Candidates should arrive at least 20 minutes prior to scheduled game",
     ],
-    coordinators: [
-      { name: "Sarthak Rahut", phone: "8788380729" },
-      { name: "Akshit Tupkar", phone: "7028455126" },
-    ],
+    coordinators: getSportCoordinators("CHESS"),
     registrationStatus: "open",
   },
   {
@@ -357,22 +305,18 @@ const sportsData = [
     tagline: "Fast-Paced Football",
     description:
       "Experience football in an enclosed arena! Fast-paced, high-intensity matches with quick turnarounds and non-stop action.",
-    date: "February 20-21, 2026",
+    date: EVENT_DATES_DISPLAY,
     venue: "Indoor Sports Arena",
     teamSize: "Both (Men & Women) - Boys: 6 playing | Girls: 7 playing, Max 10",
     registrationFee: "Men: ₹2200 | Women: ₹1500 per team",
     rules: [
-      "No offside rule",
-      "Rolling substitutions",
-      "Yellow card = 2-minute suspension",
-      "20 minutes early reporting",
-      "Age limit: 25 years",
-      "Maximum squad: 10 players",
+      "Each team is allowed a maximum of 10 players",
+      "Teams made up of 6 players for boys and 7 players for girls",
+      "Rolling substitutions allowed; offside rule not enforced",
+      "Yellow card incurs a 2-minute suspension",
+      "Teams must arrive at least 20 minutes before scheduled game",
     ],
-    coordinators: [
-      { name: "Onkar Sahane", phone: "8767192671" },
-      { name: "Vipakshi Mate", phone: "7972776597" },
-    ],
+    coordinators: getSportCoordinators("RINK FOOTBALL"),
     registrationStatus: "open",
   },
   {
@@ -390,20 +334,17 @@ const sportsData = [
     tagline: "Chase & Tag",
     description:
       "Traditional Indian sport of speed and agility. Chase your opponents, tag them out, and showcase lightning-fast reflexes!",
-    date: "February 20-21, 2026",
+    date: EVENT_DATES_DISPLAY,
     venue: "Outdoor Kho-Kho Court",
-    teamSize: "Both (Men & Women) - Minimum 9, Maximum 12 players",
-    registrationFee: "Men: ₹1500 | Women: ₹1200 per team",
+    teamSize: "Minimum 9, Maximum 12 players per team",
+    registrationFee: "₹1500 per team",
     rules: [
-      "20-minute match (7+7 minutes halves, 6-minute break)",
-      "Federation rules applicable",
-      "20 minutes early reporting",
-      "Age limit: 25 years",
+      "Each team must consist of minimum 9 and maximum 12 players",
+      "20-minute match (two halves of 7 minutes each, 6-minute halftime break)",
+      "Kho-Kho Federation of India rules apply",
+      "Teams are required to arrive at least 20 minutes prior to scheduled start",
     ],
-    coordinators: [
-      { name: "Sairaj Shinde", phone: "8767179744" },
-      { name: "Prem Dhande", phone: "8421230555" },
-    ],
+    coordinators: getSportCoordinators("KHO-KHO"),
     registrationStatus: "open",
   },
   {
@@ -417,25 +358,22 @@ const sportsData = [
     statusBadge: "OPEN",
     statusIcon: "🏆",
     ballImage: "https://res.cloudinary.com/dvmsho3pj/image/upload/v1770888288/zenith-26/sports/zenith-26/sports/athletics.jpg",
-    tier: "Indoor",
+    tier: "Track & Field",
     tagline: "Track & Field Glory",
     description:
-      "Sprint, jump, throw! Open for both boys and girls. Compete in track and field events. Show your athletic excellence in individual and team competitions.",
-    date: "February 20-22, 2026",
+      "Sprint, jump, throw! Open for both boys and girls. Compete in 100m, 400m, Shot Put, Discus, Long Jump, 4x100m Relay, and Mixed Relay.",
+    date: EVENT_DATES_DISPLAY,
     venue: "Athletic Stadium",
-    teamSize: "Both Boys & Girls - Team & Individual Events",
+    teamSize: "Both Boys & Girls - Individual & Team Events",
     registrationFee: "Individual: ₹200 | Team: ₹700",
     rules: [
-      "Individual Events: 100m, Long Jump (₹200 per athlete)",
-      "Team Events: Relay, Mixed Relay - 2 Boys + 2 Girls (₹700 per team)",
-      "20 minutes early reporting required",
-      "Player identification verification final",
-      "Age limit: 25 years",
+      "Individual Events (Boys & Girls): 100m, 400m, Shot Put, Discus, Long Jump (₹200)",
+      "Team Events (Boys & Girls): 4x100m Relay, Mixed Relay - 2 Boys, 2 Girls (₹700)",
+      "Teams must arrive at least 20 minutes prior to scheduled match",
+      "Late arrivals will lead to disqualification",
+      "Event management decision on player identification is final",
     ],
-    coordinators: [
-      { name: "Dipanshu Sahatpute", phone: "7620666188" },
-      { name: "Shrujan Pal", phone: "8788766970" },
-    ],
+    coordinators: getSportCoordinators("ATHLETICS"),
     registrationStatus: "open",
   },
   {
@@ -453,21 +391,78 @@ const sportsData = [
     tagline: "Strength Supreme",
     description:
       "Lift heavy, lift strong! Compete in squat, bench press, and deadlift. Show your raw power and technique in this ultimate strength competition.",
-    date: "February 21-22, 2026",
+    date: EVENT_DATES_DISPLAY,
     venue: "Fitness Arena",
-    teamSize: "Boys only - Individual",
+    teamSize: "Individual",
     registrationFee: "₹300 per player",
     rules: [
-      "3 attempts each: Squat, Bench Press, Deadlift",
-      "Bring own accessories",
-      "International weight categories",
-      "20 minutes early reporting",
-      "Age limit: 25 years",
+      "All university rules and regulations are applicable",
+      "Arrive at least 20 minutes prior to scheduled match; late arrivals disqualified",
+      "3 attempts permitted for each lift (squat, bench press, deadlift)",
+      "Bring your own powerlifting accessories",
+      "Weight categories align with international rules",
     ],
-    coordinators: [
-      { name: "Tejas Borole", phone: "8767386695" },
-      { name: "Sakshi Done", phone: "9028684180" },
+    coordinators: getSportCoordinators("POWERLIFTING"),
+    registrationStatus: "open",
+  },
+  {
+    id: 13,
+    name: "TUG OF WAR",
+    icon: "🪢",
+    color: "#D97706",
+    gradient: "from-amber-600 to-yellow-500",
+    premiumGradient: "linear-gradient(135deg, #b45309 0%, #d97706 50%, #eab308 100%)",
+    glowColor: "rgba(234, 179, 8, 0.4)",
+    statusBadge: "OPEN",
+    statusIcon: "💪",
+    ballImage: "https://res.cloudinary.com/dvmsho3pj/image/upload/v1770888360/zenith-26/sports/zenith-26/sports/tugofwar.jpg",
+    tier: "Strength",
+    tagline: "Pull Together",
+    description:
+      "The ultimate test of team strength and coordination! Compete in this classic battle of power as teams pull against each other in an epic tug of war showdown.",
+    date: EVENT_DATES_DISPLAY,
+    venue: "Outdoor Sports Ground",
+    teamSize: "Maximum 8 players per team",
+    registrationFee: "₹1000 per team",
+    rules: [
+      "All university rules and regulations are applicable",
+      "Teams must report at least 20 minutes before their scheduled match",
+      "Failure to report on time will result in disqualification",
+      "Each team is allowed a maximum of 8 players",
+      "Event management decision on player identification is final",
     ],
+    coordinators: getSportCoordinators("TUG OF WAR"),
+    registrationStatus: "open",
+  },
+  {
+    id: 14,
+    name: "BASKETBALL (3X3)",
+    icon: "🏀",
+    color: "#EA580C",
+    gradient: "from-orange-500 to-red-500",
+    premiumGradient: "linear-gradient(135deg, #9a3412 0%, #ea580c 50%, #f59e0b 100%)",
+    glowColor: "rgba(234, 88, 12, 0.4)",
+    statusBadge: "NEW",
+    statusIcon: "🔥",
+    ballImage: "https://res.cloudinary.com/dvmsho3pj/image/upload/v1770888299/zenith-26/sports/zenith-26/sports/basketball.jpg",
+    tier: "Popular",
+    tagline: "Fast-Break Half-Court",
+    description:
+      "Fast-paced 3x3 half-court basketball knockout showdown! Bring your squad and dominate the court.",
+    date: EVENT_DATES_DISPLAY,
+    venue: "Outdoor Basketball Courts",
+    teamSize: "Maximum 5 players per team",
+    registrationFee: "₹500 per team",
+    rules: [
+      "All SPPU university regulations apply",
+      "Teams must arrive at least 20 minutes prior to their scheduled game",
+      "Disqualification will occur if a team is not present for their assigned match",
+      "Event management's decision on player identification is final",
+      "A maximum of 5 players per team is permitted",
+      "All matches will follow a knockout format",
+      "Spot registration is available before the first knockout round begins",
+    ],
+    coordinators: getSportCoordinators("BASKETBALL (3X3)"),
     registrationStatus: "open",
   },
 ];
@@ -476,15 +471,10 @@ const SportsGrid = () => {
   const [selectedSport, setSelectedSport] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Check registration status for cricket and other sports
-  const { 
-    isCricketOpen, 
-    isOtherSportsOpen, 
-    loading: statusLoading, 
-    message, 
-    startDate, 
-    endDate 
-  } = useRegistrationStatus();
+  // Registration is handled via the official Google Form for all sports
+  const isCricketOpen = true;
+  const isOtherSportsOpen = true;
+  const statusLoading = false;
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -542,24 +532,6 @@ const SportsGrid = () => {
     setSelectedSport(sport);
   }, []);
 
-  // Show loading state while checking registration status
-  if (statusLoading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto mb-4"></div>
-          <p className="text-gray-400">Loading...</p>
-        </div>
-      </div>
-    );
-  }
-
-  // Show registration closed page if BOTH cricket and other sports are closed
-  const allRegistrationsClosed = !isCricketOpen && !isOtherSportsOpen;
-  if (allRegistrationsClosed) {
-    return <RegistrationClosed message={message} startDate={startDate} endDate={endDate} />;
-  }
-
   return (
     <div className="min-h-screen text-white overflow-hidden relative">
       {/* Background Image with Overlay */}
@@ -609,7 +581,7 @@ const SportsGrid = () => {
             transition={{ duration: 1, delay: 0.2 }}
             className="text-6xl md:text-8xl font-black mb-6 bg-gradient-to-r from-orange-500 via-orange-400 to-yellow-500 bg-clip-text text-transparent tracking-tight"
           >
-            ZENITH 2026
+            ZENITH 2026-27
           </motion.h1>
 
           <motion.p
@@ -629,10 +601,10 @@ const SportsGrid = () => {
           >
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></span>
-              12 Sports
+              {sportsData.length} Sports
             </span>
             <span className="text-gray-600">|</span>
-            <span>February 20-22, 2026</span>
+            <span>{EVENT_DATES_DISPLAY}</span>
             <span className="text-gray-600">|</span>
             <span>SGGSIE&T, Nanded</span>
           </motion.div>
@@ -644,12 +616,16 @@ const SportsGrid = () => {
             transition={{ delay: 0.8 }}
             className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
-            <Link to="/register-sports?sport=Cricket">
+            <a
+              href={SPORTS_GOOGLE_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <button className="relative px-8 py-4 rounded-full font-bold text-lg text-white bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 shadow-lg shadow-orange-500/40 hover:shadow-orange-500/60 transition-all duration-300 transform hover:scale-105 active:scale-95 overflow-hidden group">
                 {/* Animated shine effect */}
                 <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:animate-[shine_1.5s_ease-in-out_infinite]" />
                 <span className="relative flex items-center gap-2">
-                  🏏 Cricket Registration - OPEN NOW!
+                  🏏 Sports Registration - OPEN NOW!
                   <motion.span
                     animate={{ x: [0, 5, 0] }}
                     transition={{ duration: 1.5, repeat: Infinity }}
@@ -658,7 +634,7 @@ const SportsGrid = () => {
                   </motion.span>
                 </span>
               </button>
-            </Link>
+            </a>
             
             {/* GameVerse Button */}
             <Link to="/gameverse">
@@ -815,6 +791,32 @@ const SportsGrid = () => {
                             {sport.registrationFee}
                           </span>
                         </div>
+
+                        {sport.coordinators && sport.coordinators.length > 0 && (
+                          <div className="pt-2 mt-2 border-t border-white/15 space-y-1">
+                            <p className="text-[11px] uppercase tracking-wider text-orange-300 font-semibold">
+                              Student Coordinator{sport.coordinators.length > 1 ? "s" : ""}
+                            </p>
+                            {sport.coordinators.map((coord, idx) => (
+                              <div key={idx} className="flex items-center justify-between gap-2 text-xs">
+                                <span
+                                  className="truncate text-gray-200 font-medium"
+                                  style={{ textShadow: "0 1px 4px rgba(0,0,0,0.9)" }}
+                                >
+                                  {coord.name}
+                                </span>
+                                <a
+                                  href={`tel:+91${(coord.phone || coord.contact || "").replace(/\s+/g, "")}`}
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="shrink-0 text-orange-300 hover:text-orange-200 font-mono"
+                                  style={{ textShadow: "0 1px 4px rgba(0,0,0,0.9)" }}
+                                >
+                                  📞 {coord.displayPhone || coord.phone || coord.contact}
+                                </a>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
                       {/* CTA Button */}
@@ -969,11 +971,11 @@ const SportsGrid = () => {
                     </ul>
                   </div>
 
-                  {/* Game Coordinators */}
+                  {/* Student Coordinators */}
                   {selectedSport.coordinators && selectedSport.coordinators.length > 0 && (
                     <div>
                       <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-                        <span className="text-orange-500">📞</span> Game Coordinators
+                        <span className="text-orange-500">📞</span> Student Coordinators
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         {selectedSport.coordinators.map((coord, index) => (
@@ -985,10 +987,10 @@ const SportsGrid = () => {
                               {coord.name}
                             </p>
                             <a
-                              href={`tel:${coord.phone || coord.contact}`}
+                              href={`tel:+91${(coord.phone || coord.contact || "").replace(/\s+/g, "")}`}
                               className="text-sm text-orange-500 hover:text-orange-400 transition-colors font-mono"
                             >
-                              📱 {coord.phone || coord.contact}
+                              📱 +91 {coord.displayPhone || coord.phone || coord.contact}
                             </a>
                           </div>
                         ))}
@@ -999,29 +1001,14 @@ const SportsGrid = () => {
 
               {/* Fixed Footer with CTA */}
               <div className="border-t border-white/10 bg-gradient-to-t from-black/80 to-transparent p-5 md:p-6">
-                {(() => {
-                  // Check if this specific sport's registration is open
-                  const isCricket = selectedSport.name.toLowerCase().includes('cricket');
-                  const isSportRegistrationOpen = isCricket ? isCricketOpen : isOtherSportsOpen;
-                  
-                  return isSportRegistrationOpen ? (
-                    <Link
-                      to="/register-sports"
-                      state={{ 
-                        preselectedSport: selectedSport.name,
-                        sportId: selectedSport.id,
-                        fromSportsGrid: true 
-                      }}
-                      className="block w-full py-4 px-6 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 rounded-xl text-white font-bold text-center text-base shadow-lg shadow-orange-500/30 transition-all transform hover:scale-[1.02] active:scale-[0.98]"
-                    >
-                      Register for {selectedSport.name} →
-                    </Link>
-                  ) : (
-                    <div className="block w-full py-4 px-6 bg-gradient-to-r from-gray-600 to-gray-700 rounded-xl text-white font-bold text-center text-base cursor-not-allowed opacity-75">
-                      Registration Closed
-                    </div>
-                  );
-                })()}
+                <a
+                  href={SPORTS_GOOGLE_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full py-4 px-6 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 rounded-xl text-white font-bold text-center text-base shadow-lg shadow-orange-500/30 transition-all transform hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  Register for {selectedSport.name} (Google Form) →
+                </a>
               </div>
             </motion.div>
           </motion.div>

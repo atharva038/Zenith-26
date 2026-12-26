@@ -182,57 +182,61 @@ export default function SportModal({ isOpen, onClose, sport, onRegister, isRegis
                 {sport.coordinators && sport.coordinators.length > 0 && (
                   <div>
                     <h3 className="text-lg sm:text-xl font-bold text-[#ffb36a] mb-2 sm:mb-3">
-                      Event Coordinators
+                      Student Coordinators
                     </h3>
                     <div className="space-y-2 sm:space-y-3">
-                      {sport.coordinators.map((coordinator, index) => (
-                        <div
-                          key={index}
-                          className="flex items-center justify-between 
-                                     bg-black/50 rounded-md sm:rounded-lg 
-                                     p-2.5 sm:p-3 md:p-4 
-                                     border border-[#ffb36a]/20 
-                                     hover:border-[#ffb36a]/40 transition-colors"
-                        >
-                          <div className="flex items-center gap-2 sm:gap-3">
-                            <div
-                              className="w-8 h-8 sm:w-10 sm:h-10 
-                                         bg-gradient-to-br from-[#ffb36a] to-[#ff8b1f] 
-                                         rounded-full flex items-center justify-center 
-                                         text-black font-bold text-xs sm:text-sm 
+                      {sport.coordinators.map((coordinator, index) => {
+                        const rawPhone = (coordinator.phone || coordinator.contact || "").replace(/\s+/g, "");
+                        const displayPhone = coordinator.displayPhone || coordinator.phone || coordinator.contact;
+                        return (
+                          <div
+                            key={index}
+                            className="flex items-center justify-between 
+                                       bg-black/50 rounded-md sm:rounded-lg 
+                                       p-2.5 sm:p-3 md:p-4 
+                                       border border-[#ffb36a]/20 
+                                       hover:border-[#ffb36a]/40 transition-colors"
+                          >
+                            <div className="flex items-center gap-2 sm:gap-3">
+                              <div
+                                className="w-8 h-8 sm:w-10 sm:h-10 
+                                           bg-gradient-to-br from-[#ffb36a] to-[#ff8b1f] 
+                                           rounded-full flex items-center justify-center 
+                                           text-black font-bold text-xs sm:text-sm 
+                                           flex-shrink-0"
+                              >
+                                {coordinator.name.charAt(0)}
+                              </div>
+                              <div>
+                                <p className="text-xs sm:text-sm font-semibold text-white">
+                                  {coordinator.name}
+                                </p>
+                                <a
+                                  href={`tel:+91${rawPhone}`}
+                                  className="text-[10px] sm:text-xs text-[#ffb36a] hover:text-[#ff8b1f] 
+                                           transition-colors flex items-center gap-1"
+                                >
+                                  <span>📱</span> +91 {displayPhone}
+                                </a>
+                              </div>
+                            </div>
+                            <a
+                              href={`tel:+91${rawPhone}`}
+                              className="px-2.5 sm:px-3 md:px-4 
+                                         py-1.5 sm:py-2 
+                                         bg-[#ffb36a]/10 hover:bg-[#ffb36a]/20 
+                                         border border-[#ffb36a]/30 
+                                         rounded-md sm:rounded-lg 
+                                         text-[#ffb36a] 
+                                         text-[10px] sm:text-xs 
+                                         font-semibold transition-all 
                                          flex-shrink-0"
                             >
-                              {coordinator.name.charAt(0)}
-                            </div>
-                            <div>
-                              <p className="text-xs sm:text-sm font-semibold text-white">
-                                {coordinator.name}
-                              </p>
-                              <a
-                                href={`tel:+91${coordinator.contact || coordinator.phone}`}
-                                className="text-[10px] sm:text-xs text-[#ffb36a] hover:text-[#ff8b1f] 
-                                         transition-colors flex items-center gap-1"
-                              >
-                                <span>📱</span> +91 {coordinator.contact || coordinator.phone}
-                              </a>
-                            </div>
+                              Call
+                            </a>
                           </div>
-                          <a
-                            href={`tel:+91${coordinator.contact || coordinator.phone}`}
-                            className="px-2.5 sm:px-3 md:px-4 
-                                       py-1.5 sm:py-2 
-                                       bg-[#ffb36a]/10 hover:bg-[#ffb36a]/20 
-                                       border border-[#ffb36a]/30 
-                                       rounded-md sm:rounded-lg 
-                                       text-[#ffb36a] 
-                                       text-[10px] sm:text-xs 
-                                       font-semibold transition-all 
-                                       flex-shrink-0"
-                          >
-                            Call
-                          </a>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
                 )}

@@ -1,14 +1,16 @@
-import {useState, useEffect, useRef} from "react";
+import {useState, useEffect, useRef, useCallback} from "react";
 import {motion, AnimatePresence, useMotionValue, useSpring} from "framer-motion";
-import api from "../config/api";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import PageLikePoll from "../components/PageLikePoll";
+import {
+  TEAM_COMMITTEES,
+  COMMITTEE_ORDER,
+  TEAM_MEMBERS_BY_COMMITTEE,
+} from "../config/team";
 
 const TeamPage = () => {
   const [activeCommittee, setActiveCommittee] = useState("ALL");
-  const [teamData, setTeamData] = useState({});
-  const [loading, setLoading] = useState(true);
 
   // ============ REVEAL CIRCLE STATE ============
   const heroRef = useRef(null);
@@ -35,132 +37,13 @@ const TeamPage = () => {
     };
   }, [smoothX, smoothY]);
 
-  // Committee configurations with unique vibes
-  // Order: PRC first, then Media & Web, then all others
-  const committees = {
-    "PRC/PERMISSION": {
-      title: "PRC / Permission",
-      sjcTitle: "The Strategist",
-      color: "from-slate-600 to-blue-700",
-      bgGradient: "from-slate-600/10 to-blue-700/10",
-      accentColor: "text-slate-400",
-      borderColor: "border-slate-500/30",
-      shadowColor: "shadow-slate-500/20",
-    },
-    "MEDIA & WEB": {
-      title: "Media & Web",
-      sjcTitle: "The Architect",
-      color: "from-indigo-600 to-violet-600",
-      bgGradient: "from-indigo-600/10 to-violet-600/10",
-      accentColor: "text-indigo-400",
-      borderColor: "border-indigo-500/30",
-      shadowColor: "shadow-indigo-500/20",
-    },
-    "EVENT MANAGEMENT & FOOD": {
-      title: "Event Management & Food",
-      sjcTitle: "The Conductor",
-      color: "from-red-500 to-amber-500",
-      bgGradient: "from-red-500/10 to-amber-500/10",
-      accentColor: "text-orange-400",
-      borderColor: "border-orange-500/30",
-      shadowColor: "shadow-orange-500/20",
-    },
-    "GUEST MANAGEMENT & HOSPITALITY": {
-      title: "Guest Management & Hospitality",
-      sjcTitle: "The Host",
-      color: "from-blue-600 to-cyan-500",
-      bgGradient: "from-blue-600/10 to-cyan-500/10",
-      accentColor: "text-blue-400",
-      borderColor: "border-blue-500/30",
-      shadowColor: "shadow-blue-500/20",
-    },
-    "GROUND & SITE + DISCIPLINE": {
-      title: "Ground & Site + Discipline",
-      sjcTitle: "The Guardian",
-      color: "from-gray-700 to-slate-600",
-      bgGradient: "from-gray-700/10 to-slate-600/10",
-      accentColor: "text-gray-400",
-      borderColor: "border-gray-500/30",
-      shadowColor: "shadow-gray-500/20",
-    },
-    DECORATION: {
-      title: "Decoration",
-      sjcTitle: "The Visionary",
-      color: "from-pink-500 to-purple-500",
-      bgGradient: "from-pink-500/10 to-purple-500/10",
-      accentColor: "text-pink-400",
-      borderColor: "border-pink-500/30",
-      shadowColor: "shadow-pink-500/20",
-    },
-    SPONSORSHIP: {
-      title: "Sponsorship",
-      sjcTitle: "The Negotiator",
-      color: "from-green-700 to-emerald-600",
-      bgGradient: "from-green-700/10 to-emerald-600/10",
-      accentColor: "text-green-400",
-      borderColor: "border-green-500/30",
-      shadowColor: "shadow-green-500/20",
-    },
-    FINANCE: {
-      title: "Finance",
-      sjcTitle: "The Custodian",
-      color: "from-blue-800 to-indigo-800",
-      bgGradient: "from-blue-800/10 to-indigo-800/10",
-      accentColor: "text-blue-400",
-      borderColor: "border-blue-500/30",
-      shadowColor: "shadow-blue-500/20",
-    },
-  };
-
-  useEffect(() => {
-    fetchTeamMembers();
-  }, []);
-
-  const fetchTeamMembers = async () => {
-    try {
-      setLoading(true);
-      const response = await api.get("/team-members");
-      const groupedMembers = response.data.data.groupedMembers;
-      
-      // Merge "EVENT MANAGEMENT" and "FOOD & SITE" into "EVENT MANAGEMENT & FOOD"
-      const mergedData = { ...groupedMembers };
-      const eventMembers = mergedData["EVENT MANAGEMENT"] || [];
-      const foodMembers = mergedData["FOOD & SITE"] || [];
-      const combinedMembers = mergedData["EVENT MANAGEMENT & FOOD"] || [];
-      
-      // Combine all into the new committee
-      if (eventMembers.length > 0 || foodMembers.length > 0 || combinedMembers.length > 0) {
-        mergedData["EVENT MANAGEMENT & FOOD"] = [...combinedMembers, ...eventMembers, ...foodMembers];
-      }
-      
-      // Remove old separate committees
-      delete mergedData["EVENT MANAGEMENT"];
-      delete mergedData["FOOD & SITE"];
-      
-      setTeamData(mergedData);
-    } catch (error) {
-      console.error("Error fetching team members:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Desired committee order: PRC first, then Media & Web, then rest
-  const committeeOrder = [
-    "PRC/PERMISSION",
-    "MEDIA & WEB",
-    "EVENT MANAGEMENT & FOOD",
-    "GUEST MANAGEMENT & HOSPITALITY",
-    "GROUND & SITE + DISCIPLINE",
-    "DECORATION",
-    "SPONSORSHIP",
-    "FINANCE",
-  ];
+  const committees = TEAM_COMMITTEES;
 
   const getFilteredCommittees = () => {
     if (activeCommittee === "ALL") {
-      // Return committees in our desired order, filtering to only those with data
-      return committeeOrder.filter(key => teamData[key] && teamData[key].length > 0);
+      return COMMITTEE_ORDER.filter(
+        (key) => TEAM_MEMBERS_BY_COMMITTEE[key]?.length > 0,
+      );
     }
     return [activeCommittee];
   };
@@ -171,9 +54,8 @@ const TeamPage = () => {
   const MagneticPortrait = ({ children, intensity = 1 }) => {
     const cardRef = useRef(null);
     const [magneticPos, setMagneticPos] = useState({ x: 0, y: 0, rotate: 0 });
-    const [isNear, setIsNear] = useState(false);
     
-    const handleMouseMove = (e) => {
+    const handleMouseMove = useCallback((e) => {
       if (!cardRef.current) return;
       
       const rect = cardRef.current.getBoundingClientRect();
@@ -189,7 +71,6 @@ const TeamPage = () => {
       const pullRadius = 150;
       
       if (distance < pullRadius) {
-        setIsNear(true);
         // Calculate pull strength (stronger when closer)
         const pullStrength = (1 - distance / pullRadius) * intensity;
         
@@ -202,20 +83,18 @@ const TeamPage = () => {
         
         setMagneticPos({ x: translateX, y: translateY, rotate: rotateZ });
       } else {
-        setIsNear(false);
         setMagneticPos({ x: 0, y: 0, rotate: 0 });
       }
-    };
+    }, [intensity]);
     
     const handleMouseLeave = () => {
-      setIsNear(false);
       setMagneticPos({ x: 0, y: 0, rotate: 0 });
     };
     
     useEffect(() => {
       window.addEventListener('mousemove', handleMouseMove);
       return () => window.removeEventListener('mousemove', handleMouseMove);
-    }, []);
+    }, [handleMouseMove]);
     
     return (
       <motion.div
@@ -239,139 +118,11 @@ const TeamPage = () => {
   };
 
   // ============ GALLERY ART FRAME COMPONENTS ============
-  
-  // SJC Card - Thicker frame, same style, appears first
-  const SJCCard = ({member, config}) => {
-    const [isHovered, setIsHovered] = useState(false);
-    
-    // Inspirational quotes for SJC members
-    const quotes = [
-      "Leading with passion",
-      "Building tomorrow's legacy",
-      "Where vision meets action",
-      "The spark behind the team",
-    ];
-    const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
-    
-    return (
-      <MagneticPortrait intensity={1.2}>
-        <motion.div
-          initial={{opacity: 0, y: 20}}
-          animate={{opacity: 1, y: 0}}
-          transition={{duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94]}}
-          className="relative flex flex-col items-center mb-8 group"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
-          {/* Frame Container */}
-          <div className="relative">
-            {/* Animated Frame Border - THICKER for SJC */}
-            <svg 
-              className="absolute -inset-4 w-[calc(100%+32px)] h-[calc(100%+32px)]"
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-            >
-              <rect
-                x="2" y="2" width="96" height="96"
-                rx="12" ry="12"
-                fill="none"
-                className={`stroke-current ${config.accentColor}`}
-                strokeWidth="0.8"
-                strokeDasharray="400"
-                strokeDashoffset="400"
-                style={{
-                  transition: 'stroke-dashoffset 0.8s ease-out',
-                }}
-              />
-              <rect
-                x="2" y="2" width="96" height="96"
-                rx="12" ry="12"
-                fill="none"
-                className="stroke-white/20"
-                strokeWidth="0.8"
-              />
-            </svg>
-            
-            {/* Glow on hover */}
-            <div className={`absolute -inset-2 rounded-2xl bg-gradient-to-br ${config.color} opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500`} />
-            
-            {/* Photo - slightly overflows frame feel */}
-            <motion.div
-              animate={{scale: isHovered ? 1.03 : 1}}
-              transition={{duration: 0.4, ease: "easeOut"}}
-              className="relative w-52 h-52 md:w-60 md:h-60 rounded-xl overflow-hidden"
-            >
-              {/* Muted by default, sharp on hover */}
-              <img
-                src={member.photo}
-                alt={member.name}
-                className="w-full h-full object-cover object-center filter saturate-[0.7] group-hover:saturate-100 transition-all duration-500"
-                loading="lazy"
-              />
-              
-              {/* Soft vignette */}
-              <div className="absolute inset-0 shadow-[inset_0_0_40px_rgba(0,0,0,0.3)]" />
-              
-              {/* Quote overlay on hover */}
-              <AnimatePresence>
-                {isHovered && (
-                  <motion.div
-                    initial={{opacity: 0, y: 10}}
-                    animate={{opacity: 1, y: 0}}
-                    exit={{opacity: 0, y: 5}}
-                    transition={{duration: 0.3}}
-                    className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 via-black/40 to-transparent"
-                  >
-                    <p className="text-xs text-white/80 italic text-center">
-                      "{randomQuote}"
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          </div>
-          
-          {/* Name - fades in on hover (but visible by default for SJC) */}
-          <motion.div
-            initial={{opacity: 0, y: 10}}
-            animate={{opacity: 1, y: 0}}
-            transition={{delay: 0.3, duration: 0.5}}
-            className="mt-6 text-center"
-          >
-            <h3 className="text-xl md:text-2xl font-medium text-white tracking-wide">
-              {member.name}
-            </h3>
-            <p className={`mt-1 text-sm ${config.accentColor} font-light tracking-wider`}>
-              {config.sjcTitle}
-            </p>
-            {/* Phone Number */}
-            {member.phoneNumber && (
-              <a 
-                href={`tel:${member.phoneNumber}`}
-                className="mt-2 inline-flex items-center gap-1.5 text-xs text-white/60 hover:text-white transition-colors duration-300"
-              >
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                {member.phoneNumber}
-              </a>
-            )}
-          </motion.div>
-          
-          {/* Frame draw animation on hover via CSS */}
-          <style>{`
-            .group:hover svg rect:first-child {
-              stroke-dashoffset: 0 !important;
-            }
-          `}</style>
-        </motion.div>
-      </MagneticPortrait>
-    );
-  };
 
-  // Main Member Card - Gallery Art Frame (thinner than SJC)
+  // Team Head Card - Gallery Art Frame
   const MainCard = ({member, config, index}) => {
     const [isHovered, setIsHovered] = useState(false);
+    const dialHref = `tel:${member.phoneNumber.replace(/\s+/g, "")}`;
     
     return (
       <MagneticPortrait intensity={0.8}>
@@ -379,7 +130,7 @@ const TeamPage = () => {
           initial={{opacity: 0, y: 30}}
           animate={{opacity: 1, y: 0}}
           transition={{duration: 0.5, delay: index * 0.05}}
-          className="relative group flex flex-col items-center"
+          className="relative group flex flex-col items-center w-52 md:w-56"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
@@ -397,7 +148,7 @@ const TeamPage = () => {
                 rx="10" ry="10"
                 fill="none"
                 className={`stroke-current ${config.accentColor}`}
-                strokeWidth="0.5"
+                strokeWidth="0.6"
                 strokeDasharray="400"
                 strokeDashoffset="400"
                 style={{
@@ -409,45 +160,48 @@ const TeamPage = () => {
                 x="3" y="3" width="94" height="94"
                 rx="10" ry="10"
                 fill="none"
-                className="stroke-white/10"
-                strokeWidth="0.5"
+                className="stroke-white/15"
+                strokeWidth="0.6"
               />
             </svg>
             
             {/* Glow on hover */}
-            <div className={`absolute -inset-1 rounded-xl bg-gradient-to-br ${config.color} opacity-0 group-hover:opacity-15 blur-lg transition-opacity duration-500`} />
+            <div className={`absolute -inset-1 rounded-xl bg-gradient-to-br ${config.color} opacity-0 group-hover:opacity-20 blur-lg transition-opacity duration-500`} />
             
             {/* Photo Container - soft rounded square */}
             <motion.div
               animate={{scale: isHovered ? 1.02 : 1}}
               transition={{duration: 0.3, ease: "easeOut"}}
-              className="relative w-36 h-36 md:w-44 md:h-44 rounded-xl overflow-hidden"
+              className="relative w-44 h-44 md:w-52 md:h-52 rounded-xl overflow-hidden"
             >
-              {/* Muted by default, sharp on hover */}
               <img
                 src={member.photo}
-                alt={member.name}
-                className="w-full h-full object-cover object-center filter saturate-[0.6] brightness-[0.9] group-hover:saturate-100 group-hover:brightness-100 transition-all duration-400"
+                alt={`${member.name} - ${member.role}`}
+                className={`w-full h-full object-cover ${member.photoPosition || "object-top"} filter saturate-[0.9] brightness-[0.96] group-hover:saturate-100 group-hover:brightness-100 transition-all duration-400`}
                 loading="lazy"
               />
               
               {/* Soft vignette */}
-              <div className="absolute inset-0 shadow-[inset_0_0_25px_rgba(0,0,0,0.3)]" />
+              <div className="absolute inset-0 shadow-[inset_0_0_25px_rgba(0,0,0,0.25)]" />
             </motion.div>
           </div>
           
-          {/* Name - fades in more on hover */}
-          <div className="mt-4 text-center opacity-70 group-hover:opacity-100 transition-opacity duration-300">
-            <h4 className="text-base md:text-lg font-medium text-white">
+          {/* Name, Role & Phone */}
+          <div className="mt-5 text-center opacity-95 group-hover:opacity-100 transition-opacity duration-300">
+            <h4 className="text-base md:text-lg font-semibold text-white leading-snug">
               {member.name}
             </h4>
-            {/* Phone Number */}
+            {member.role && (
+              <p className={`mt-1 text-xs md:text-sm font-medium ${config.accentColor} tracking-wide`}>
+                {member.role}
+              </p>
+            )}
             {member.phoneNumber && (
               <a 
-                href={`tel:${member.phoneNumber}`}
-                className="mt-1.5 inline-flex items-center gap-1 text-xs text-white/50 hover:text-white transition-colors duration-300"
+                href={dialHref}
+                className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-white/70 hover:text-white transition-colors duration-300"
               >
-                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
                 {member.phoneNumber}
@@ -471,66 +225,36 @@ const TeamPage = () => {
     const config = committees[committeeKey];
     if (!config || !members || members.length === 0) return null;
 
-    // Separate SJC and Mains - position comes as lowercase "sjc" or "main" from backend
-    const sjc = members.find(m => 
-      m.position && m.position.toLowerCase() === "sjc"
-    );
-    const mains = members.filter(m => 
-      m.position && m.position.toLowerCase() === "main"
-    );
-
     return (
       <motion.section
         initial={{opacity: 0}}
         animate={{opacity: 1}}
         transition={{duration: 0.8}}
-        className="mb-32"
+        className="mb-20"
       >
         {/* Committee Header */}
         <motion.div
           initial={{opacity: 0, y: -20}}
           animate={{opacity: 1, y: 0}}
-          className="text-center mb-20"
+          className="text-center mb-12"
         >
-          <h2 className={`text-4xl md:text-6xl font-bold bg-gradient-to-r ${config.color} bg-clip-text text-transparent mb-4`}>
+          <h2 className={`text-3xl md:text-5xl font-bold bg-gradient-to-r ${config.color} bg-clip-text text-transparent mb-4`}>
             {config.title}
           </h2>
-          <div className={`h-1.5 w-40 mx-auto bg-gradient-to-r ${config.color} rounded-full`} />
+          <div className={`h-1.5 w-36 mx-auto bg-gradient-to-r ${config.color} rounded-full`} />
         </motion.div>
 
-        {/* ============ SJC SECTION - COMPLETELY SEPARATE ROW ============ */}
-        {sjc && (
-          <div className="mb-16 pb-12 border-b border-white/5">
-            {/* SJC Card - centered, no heavy header */}
-            <div className="relative flex justify-center">
-              <SJCCard member={sjc} config={config} />
-            </div>
-          </div>
-        )}
-
-        {/* ============ MAIN MEMBERS - GALLERY GRID ============ */}
-        {mains.length > 0 && (
-          <div>
-            {/* Minimal separator */}
-            <div className="flex items-center justify-center gap-4 mb-10">
-              <div className="h-px w-12 bg-white/10" />
-              <span className="text-xs text-white/30 uppercase tracking-[0.3em]">Team</span>
-              <div className="h-px w-12 bg-white/10" />
-            </div>
-            
-            {/* Gallery Grid - centered items */}
-            <div className="flex flex-wrap justify-center gap-10 max-w-6xl mx-auto">
-              {mains.map((member, index) => (
-                <MainCard
-                  key={member._id}
-                  member={member}
-                  config={config}
-                  index={index}
-                />
-              ))}
-            </div>
-          </div>
-        )}
+        {/* Committee Heads Grid */}
+        <div className="flex flex-wrap justify-center gap-10 max-w-6xl mx-auto">
+          {members.map((member, index) => (
+            <MainCard
+              key={member._id}
+              member={member}
+              config={config}
+              index={index}
+            />
+          ))}
+        </div>
       </motion.section>
     );
   };
@@ -587,8 +311,8 @@ const TeamPage = () => {
         <div
           className="absolute inset-0 bg-cover hidden md:block"
           style={{
-            backgroundImage: 'url("https://res.cloudinary.com/dvmsho3pj/image/upload/v1767784697/zenith-26/img/team/team-hero-desktop.jpg")',
-            backgroundPosition: 'center 60%',
+            backgroundImage: 'url("/img/team-hero.jpg")',
+            backgroundPosition: 'center center',
             maskImage: isInHero 
               ? `radial-gradient(circle 160px at ${displayPos.x}px ${displayPos.y}px, black 0%, black 60%, transparent 100%)`
               : `radial-gradient(circle 0px at ${displayPos.x}px ${displayPos.y}px, black 0%, transparent 100%)`,
@@ -602,8 +326,8 @@ const TeamPage = () => {
         <div
           className="absolute inset-0 bg-cover md:hidden"
           style={{
-            backgroundImage: 'url("https://res.cloudinary.com/dvmsho3pj/image/upload/v1767784702/zenith-26/img/team/team-hero-mobile.jpg")',
-            backgroundPosition: 'center 50%',
+            backgroundImage: 'url("/img/team-hero.jpg")',
+            backgroundPosition: 'center center',
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/70 md:hidden" />
@@ -753,9 +477,9 @@ const TeamPage = () => {
               {/* Photo container */}
               <div className="relative w-64 h-72 md:w-72 md:h-80 rounded-xl overflow-hidden border-2 border-orange-500/30">
                 <img
-                  src="/img/sportsSecretory.png"
-                  alt="Sagar Ubale - Sports Secretary"
-                  className="w-full h-full object-cover object-top filter saturate-[0.85] group-hover:saturate-100 group-hover:scale-105 transition-all duration-500"
+                  src="/img/team/amarja-dhepe.jpg"
+                  alt="Amarja Dhepe - Sports Secretary"
+                  className="w-full h-full object-cover object-[center_35%] filter saturate-[0.9] group-hover:saturate-100 group-hover:scale-105 transition-all duration-500"
                 />
                 {/* Subtle vignette */}
                 <div className="absolute inset-0 shadow-[inset_0_0_50px_rgba(0,0,0,0.4)]" />
@@ -771,16 +495,16 @@ const TeamPage = () => {
               className="mt-8 text-center"
             >
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
-                Sagar Ubale
+                Amarja Dhepe
               </h2>
               <p className="text-xl md:text-2xl bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent font-semibold">
                 Sports Secretary
               </p>
               <a 
-                href="tel:9545956689"
+                href="tel:9552110021"
                 className="inline-flex items-center gap-2 text-gray-400 mt-3 text-sm tracking-wide hover:text-orange-400 transition-colors"
               >
-                <span>📞</span> 9545956689
+                <span>📞</span> 95521 10021
               </a>
               <p className="text-gray-500 mt-1 text-xs tracking-wide">
                 SGGSIE&T, Nanded
@@ -839,9 +563,9 @@ const TeamPage = () => {
               {/* Photo container */}
               <div className="relative w-64 h-72 md:w-72 md:h-80 rounded-xl overflow-hidden border-2 border-purple-500/30">
                 <img
-                  src="https://res.cloudinary.com/dvmsho3pj/image/upload/v1770021817/zenith-2026/team/sports-club-president-vedant-dahat.jpg"
-                  alt="Vedant Dahat - Sports Club President"
-                  className="w-full h-full object-cover object-top filter saturate-[0.85] group-hover:saturate-100 group-hover:scale-105 transition-all duration-500"
+                  src="/img/kanwalpreet-singh.png"
+                  alt="Kanwalpreet Singh - Marathon Head"
+                  className="w-full h-full object-cover object-center filter saturate-[0.85] group-hover:saturate-100 group-hover:scale-105 transition-all duration-500"
                 />
                 {/* Subtle vignette */}
                 <div className="absolute inset-0 shadow-[inset_0_0_50px_rgba(0,0,0,0.4)]" />
@@ -857,16 +581,16 @@ const TeamPage = () => {
               className="mt-8 text-center"
             >
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
-                Vedant Dahat
+                Kanwalpreet Singh
               </h2>
               <p className="text-xl md:text-2xl bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent font-semibold">
-                Sports Club President
+                Marathon Head
               </p>
               <a 
-                href="tel:9307757932"
+                href="tel:9561922066"
                 className="inline-flex items-center gap-2 text-gray-400 mt-3 text-sm tracking-wide hover:text-purple-400 transition-colors"
               >
-                <span>📞</span> 9307757932
+                <span>📞</span> 9561922066
               </a>
               <p className="text-gray-500 mt-1 text-xs tracking-wide">
                 SGGSIE&T, Nanded
@@ -922,29 +646,23 @@ const TeamPage = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-orange-950/10 via-transparent to-orange-950/5 pointer-events-none" />
         
         <div className="max-w-7xl mx-auto relative z-10">
-          {loading ? (
-            <div className="flex items-center justify-center py-20">
-              <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-orange-500" />
-            </div>
-          ) : (
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeCommittee}
-                initial={{opacity: 0, y: 20}}
-                animate={{opacity: 1, y: 0}}
-                exit={{opacity: 0, y: -20}}
-                transition={{duration: 0.5}}
-              >
-                {getFilteredCommittees().map((committeeKey) => (
-                  <CommitteeSection
-                    key={committeeKey}
-                    committeeKey={committeeKey}
-                    members={teamData[committeeKey]}
-                  />
-                ))}
-              </motion.div>
-            </AnimatePresence>
-          )}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeCommittee}
+              initial={{opacity: 0, y: 20}}
+              animate={{opacity: 1, y: 0}}
+              exit={{opacity: 0, y: -20}}
+              transition={{duration: 0.5}}
+            >
+              {getFilteredCommittees().map((committeeKey) => (
+                <CommitteeSection
+                  key={committeeKey}
+                  committeeKey={committeeKey}
+                  members={TEAM_MEMBERS_BY_COMMITTEE[committeeKey]}
+                />
+              ))}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </section>
 
