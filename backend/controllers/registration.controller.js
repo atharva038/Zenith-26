@@ -34,7 +34,7 @@ const SPORTS_FEES = {
   "Lawn Tennis": {amount: 500, note: "per player"},
   Squash: {amount: 400, note: "per player"},
   Handball: {amount: 200, note: "per team"},
-  "Rink Football": {men: 2200, women: 1500, note: "per team"},
+  "Rink Football": {men: 3800, women: 1500, note: "per team"},
   "Tug of War": {amount: 1000, note: "per team"},
   "Power Lifting": {amount: 300, note: "per player"},
 };

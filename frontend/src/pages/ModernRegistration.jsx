@@ -128,7 +128,7 @@ const SPORTS_DATA = {
   "Rink Football": {
     name: "Rink Football Tournament",
     venue: "Outdoor Sports Hall",
-    fees: { men: 2200, women: 1500, note: "per team" },
+    fees: { men: 3800, women: 1500, note: "per team" },
     rules: ["5-a-side football", "Smaller playing area", "Modified FIFA rules"],
     coordinators: [
       { name: "Onkar Sahane", phone: "8767192671" },
