@@ -280,7 +280,7 @@ const SPORTS_DATA = {
   "Rink Football": {
     name: "Rink Football Tournament",
     venue: "Outdoor Sports Hall",
-    fees: { men: 2200, women: 1500, note: "per team" },
+    fees: { men: 3800, women: 1500, note: "per team" },
     rules: [
       "Boys: 6 playing | Girls: 7 playing",
       "Maximum squad: 10 players",
